@@ -223,4 +223,34 @@ describe('INVESTMATE API Suite (Automated Backend Tests)', () => {
     assert.equal(res.body.success, true);
   });
 
+  test('17. POST /api/chat should answer scheme query in English with matchedSchemes', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ message: 'PM-KISAN details', lang: 'en' });
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.match(res.body.data.reply, /PM-KISAN/i);
+    assert.ok(Array.isArray(res.body.data.matchedSchemes) && res.body.data.matchedSchemes.length > 0);
+  });
+
+  test('18. POST /api/chat should answer in Hindi when lang is hi', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ message: 'कौन से दस्तावेज़ चाहिए?', lang: 'hi' });
+
+    assert.equal(res.status, 200);
+    assert.equal(res.body.success, true);
+    assert.match(res.body.data.reply, /दस्तावेज़/);
+  });
+
+  test('19. POST /api/chat with empty message should return 400', async () => {
+    const res = await request(app)
+      .post('/api/chat')
+      .send({ message: '   ', lang: 'en' });
+
+    assert.equal(res.status, 400);
+    assert.equal(res.body.success, false);
+  });
+
 });

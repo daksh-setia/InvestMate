@@ -34,6 +34,7 @@ import {
   RefreshCw
 } from "lucide-react";
 import "./styles.css";
+import ChatBox from "./components/ChatBox.jsx";
 import {
   translations,
   schemesData,
@@ -1170,7 +1171,7 @@ function App() {
                   </button>
                 </div>
 
-                <h3 style={{ margin: "0 0 6px 0", font: "500 24px Fraunces, serif" }}>
+                <h3 style={{ margin: "0 0 6px 0", font: "600 22px var(--font-heading)" }}>
                   {authTab === "login" ? t.auth.loginTitle : t.auth.registerTitle}
                 </h3>
                 <p style={{ margin: "0 0 16px 0", fontSize: "12px", color: "var(--muted)" }}>
@@ -1394,6 +1395,15 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Interactive Sahayak Chatbox */}
+      <ChatBox
+        lang={lang}
+        t={t}
+        onSpeak={speak}
+        onSelectScheme={handleSelectScheme}
+        displaySchemes={displaySchemes}
+      />
 
       {/* Toast Notification */}
       {toast && <div className="toast">{toast}</div>}

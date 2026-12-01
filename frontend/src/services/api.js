@@ -153,6 +153,15 @@ export const api = {
   // Admin
   admin: {
     getStats: () => request('/admin/stats')
+  },
+
+  // Educational Assistant Chat
+  chat: {
+    send: (message, lang = 'en') =>
+      request('/chat', {
+        method: 'POST',
+        body: JSON.stringify({ message, lang })
+      })
   }
 };
 

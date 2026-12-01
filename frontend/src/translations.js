@@ -186,6 +186,25 @@ export const translations = {
       addSuccess: "Scheme added successfully to MongoDB!",
       deleteSuccess: "Scheme deleted successfully."
     },
+    chat: {
+      fabLabel: "Ask Sahayak",
+      title: "InvestMate Sahayak",
+      subtitle: "Educational Guide · Simple Answers",
+      welcome:
+        "Namaste! Ask me about any government scheme, required documents, fine-print fees/lock-ins, or safe savings basics.",
+      placeholder: "Ask a question (e.g. PM-KISAN, Aadhaar)...",
+      send: "Send",
+      listen: "Listen",
+      viewScheme: "View Details",
+      clear: "Clear chat",
+      quickQuestions: [
+        "PM-KISAN details",
+        "Documents needed",
+        "Any hidden fees?",
+        "Safe savings (FD / PPF)"
+      ],
+      disclaimer: "Educational guide only — always verify on official .gov.in portals."
+    },
     footer: {
       tagline: "Making important information easier to understand.",
       disclaimer: "Educational prototype — verify current scheme rules, eligibility, costs and official processes on official government portals."
@@ -377,6 +396,25 @@ export const translations = {
       confirmDelete: "क्या आप वाकई इस योजना को हटाना चाहते हैं?",
       addSuccess: "योजना डेटाबेस में सफलतापूर्वक जोड़ी गई!",
       deleteSuccess: "योजना सफलतापूर्वक हटा दी गई।"
+    },
+    chat: {
+      fabLabel: "सहायक से पूछें",
+      title: "InvestMate सहायक",
+      subtitle: "शैक्षिक मार्गदर्शक · सरल उत्तर",
+      welcome:
+        "नमस्ते! आप मुझसे सरकारी योजनाओं, आवश्यक दस्तावेज़ों, बारीक शर्तों (फीस/लॉक-इन) या सुरक्षित बचत के बारे में पूछ सकते हैं।",
+      placeholder: "अपना प्रश्न पूछें (जैसे: पीएम-किसान, दस्तावेज़)...",
+      send: "भेजें",
+      listen: "सुनें",
+      viewScheme: "विवरण देखें",
+      clear: "चैट साफ़ करें",
+      quickQuestions: [
+        "पीएम-किसान की जानकारी",
+        "कौन से दस्तावेज़ चाहिए?",
+        "क्या कोई छुपा शुल्क है?",
+        "सुरक्षित बचत (FD / PPF)"
+      ],
+      disclaimer: "केवल शैक्षिक जानकारी — हमेशा आधिकारिक .gov.in पोर्टल पर पुष्टि करें।"
     },
     footer: {
       tagline: "महत्वपूर्ण जानकारी को समझना और आसान बनाना।",

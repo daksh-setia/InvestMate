@@ -17,6 +17,7 @@ const schemeRoutes = require('./routes/schemeRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
 const documentRoutes = require('./routes/documentRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -96,6 +97,7 @@ app.use('/api/schemes', schemeRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/documents', documentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Serve frontend static files if hosted together
 const frontendDistDir = path.resolve(__dirname, '../frontend/dist');
