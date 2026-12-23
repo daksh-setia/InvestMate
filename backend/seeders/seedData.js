@@ -44,6 +44,22 @@ const categoriesData = [
     icon: 'graduation-cap',
     targetAudience: ['Girl Children & Parents', 'Students', 'Rural Youth'],
     displayOrder: 5
+  },
+  {
+    name: 'Housing',
+    slug: 'housing',
+    description: 'Financial assistance for rural and urban families to build safe, permanent (pucca) homes.',
+    icon: 'home',
+    targetAudience: ['Houseless Rural Families', 'Kutcha House Residents', 'EWS / LIG Households'],
+    displayOrder: 6
+  },
+  {
+    name: 'Employment',
+    slug: 'employment',
+    description: 'Guaranteed wage employment and livelihood security for rural adult household members.',
+    icon: 'briefcase',
+    targetAudience: ['Rural Households', 'Unskilled Adult Workers', 'Agricultural Laborers'],
+    displayOrder: 7
   }
 ];
 
@@ -567,6 +583,130 @@ const schemesData = [
       verificationSource: 'Ministry of Rural Development, Government of India (nsap.nic.in)'
     },
     tags: ['pension', 'bpl', 'elderly', 'senior-citizen', 'nsap', 'welfare']
+  },
+  {
+    name: 'Pradhan Mantri Awas Yojana (PMAY)',
+    categorySlug: 'housing',
+    shortDescription: 'Financial assistance of ₹1.20 Lakh (plain areas) to ₹1.30 Lakh (hilly areas) for building a pucca house with basic amenities.',
+    detailedExplanation: 'PMAY-Gramin (and PMAY-Urban) is a flagship housing mission of the Government of India aimed at providing a pucca house with basic facilities (electricity, LPG, toilet) to houseless families and households living in dilapidated or kutcha houses. Financial assistance is transferred directly in installments into the beneficiary’s bank account.',
+    eligibilityCriteria: {
+      minAge: 18,
+      maxAge: null,
+      eligiblePersons: 'Houseless families and rural/urban households living in zero, one, or two-room kutcha houses as per SECC 2011 / Awaas+ list.',
+      workSector: 'All Sectors (Rural Poor, Agricultural Laborers, Low-Income Urban EWS/LIG Households)',
+      targetOccupations: ['Houseless Families', 'Rural Households', 'Low-Income Workers', 'Farmers'],
+      incomeLimit: 'Rural: SECC deprivation criteria; Urban EWS: Annual household income up to ₹3 Lakh (LIG up to ₹6 Lakh)',
+      gender: 'All',
+      residence: 'Indian Citizen (No existing pucca house in family name)',
+      rules: [
+        'Beneficiary family must not own a pucca house anywhere in India.',
+        'Household must appear in the SECC 2011 / Awaas+ verified beneficiary list (for PMAY-G).',
+        'Preference is given to SC/ST, female-headed households, and families with disabled members.',
+        'House must preferably be registered in the name of the female head or jointly.'
+      ]
+    },
+    benefits: [
+      'Direct financial grant of ₹1,20,000 in plain areas and ₹1,30,000 in hilly/difficult areas (PMAY-G).',
+      'Additional 90/95 person-days of unskilled wage employment under MGNREGA for house construction.',
+      '₹12,000 assistance for toilet construction through Swachh Bharat Mission-Gramin.'
+    ],
+    requiredDocuments: [
+      'Aadhaar Card',
+      'Job Card (MGNREGA) / SECC Beneficiary Number',
+      'Bank Account Passbook (Aadhaar seeded)',
+      'Swachh Bharat Mission (SBM) Number / Income Certificate'
+    ],
+    applicationProcedure: {
+      mode: 'Both',
+      steps: [
+        'Verify your name in the beneficiary list at pmayg.nic.in (Rural) or pmaymis.gov.in (Urban).',
+        'Approach your Gram Panchayat / Block Office with Aadhaar and Bank Passbook for Awaas+ verification.',
+        'Geo-tagged photo of existing kutcha house/site is captured by official AwaasSoft inspector.',
+        'Installments are credited directly via DBT at plinth, lintel, and roof completion stages.'
+      ],
+      whereToApply: 'pmayg.nic.in / pmaymis.gov.in or Gram Panchayat Office',
+      officialHelpline: '1800-11-6446 (PMAY-G Toll Free)',
+      processingFees: '₹0 (Completely Free — Never pay middlemen for inclusion)'
+    },
+    officialPortalUrl: 'https://pmayg.nic.in/',
+    status: 'Active',
+    finePrint: {
+      lockInPeriod: 'House built under PMAY cannot be sold or transferred for a minimum lock-in period specified by state housing guidelines (typically 5 years).',
+      exitPenalties: 'Diversion of grant funds for non-housing use leads to recovery proceedings.',
+      hiddenCharges: '₹0 registration or sanction fee. All installments come directly via DBT.',
+      withdrawalConditions: 'Installments released strictly upon geo-tagged construction progress milestones.',
+      expectedReturns: '₹1.20 Lakh – ₹1.30 Lakh housing welfare grant (not a loan under PMAY-G).',
+      inflationAdjustedReturns: 'Information not verified',
+      importantWarnings: [
+        'Never pay bribes or commission to village agents promising PMAY sanction.',
+        'Verify your bank account is Aadhaar-seeded so installment transfers do not fail.'
+      ],
+      isVerified: true,
+      verificationSource: 'Ministry of Rural Development / Ministry of Housing & Urban Affairs (pmayg.nic.in)'
+    },
+    tags: ['housing', 'pmay', 'home', 'shelter', 'rural-welfare']
+  },
+  {
+    name: 'MGNREGA (Mahatma Gandhi National Rural Employment Guarantee Act)',
+    categorySlug: 'employment',
+    shortDescription: 'Legal guarantee of at least 100 days of paid unskilled manual wage employment per financial year to rural households.',
+    detailedExplanation: 'MGNREGA is the world’s largest social security and public employment guarantee programme. Every rural household whose adult members volunteer to do unskilled manual work is entitled to a free Job Card and at least 100 days of guaranteed wage employment in a financial year within 5 km of their village.',
+    eligibilityCriteria: {
+      minAge: 18,
+      maxAge: null,
+      eligiblePersons: 'Any adult member (18+) of a rural household willing to do unskilled manual labor.',
+      workSector: 'Rural Unskilled Labor, Water Conservation, Rural Roads, & Village Infrastructure',
+      targetOccupations: ['Rural Adult Workers', 'Agricultural Laborers', 'Small Farmers', 'Rural Women Workers'],
+      incomeLimit: 'No income ceiling — open to every rural household regardless of income or landholding',
+      gender: 'All (Equal wages for women and men; 1/3rd participation reserved for women)',
+      residence: 'Resident of a Rural Gram Panchayat in India',
+      rules: [
+        'Applicant must be a resident of a rural area and at least 18 years old.',
+        'Must apply to the local Gram Panchayat for a free MGNREGA Job Card.',
+        'Work must be provided within 15 days of submitting a written work demand.',
+        'If work is not provided within 15 days, the worker is legally entitled to daily unemployment allowance.'
+      ]
+    },
+    benefits: [
+      'Guaranteed 100 days of wage employment per rural household every financial year (up to 150 days in drought/tribal areas).',
+      'Equal minimum statutory wages paid to men and women within 15 days via DBT.',
+      'Free crèche, drinking water, and first-aid at worksite; extra travel allowance if work is >5 km away.'
+    ],
+    requiredDocuments: [
+      'Aadhaar Card',
+      'Ration Card / Local Residence Proof',
+      'Bank or Post Office Passbook',
+      'Passport-size Photographs of adult household members'
+    ],
+    applicationProcedure: {
+      mode: 'Both',
+      steps: [
+        'Submit Job Card application (verbal or written) to your Gram Panchayat Secretary / Rozgar Sahayak.',
+        'Gram Panchayat verifies rural residence and issues a Job Card with photo free of cost within 15 days.',
+        'Submit a dated receipt for "Demand for Work" whenever you need employment.',
+        'Attendance is recorded on site and wages are credited directly to your bank/post office account within 15 days.'
+      ],
+      whereToApply: 'Local Gram Panchayat Office or view status on nrega.nic.in',
+      officialHelpline: '1800-345-2244 / State MGNREGA Toll-Free Helpline',
+      processingFees: '₹0 (Job Card & work registration are 100% Free)'
+    },
+    officialPortalUrl: 'https://nrega.nic.in/',
+    status: 'Active',
+    finePrint: {
+      lockInPeriod: 'No lock-in period — demand-driven employment whenever needed.',
+      exitPenalties: 'None.',
+      hiddenCharges: '₹0 charges. Job Cards cannot be kept by contractors or Panchayat officials.',
+      withdrawalConditions: 'Wages are credited directly into worker’s individual bank/post office account.',
+      expectedReturns: 'State-notified daily wage rate for each day worked (typically ₹230–₹374/day depending on state).',
+      inflationAdjustedReturns: 'Wage rates are revised annually by Central Government based on CPI-AL.',
+      importantWarnings: [
+        'Always keep your physical Job Card with yourself — never hand it over to mates or contractors.',
+        'Always take a dated receipt when submitting a written work demand so you qualify for unemployment allowance if delayed beyond 15 days.'
+      ],
+      isVerified: true,
+      verificationSource: 'Ministry of Rural Development, Government of India (nrega.nic.in)'
+    },
+    tags: ['employment', 'mgnrega', 'nrega', 'rural-jobs', 'wages', 'job-card']
   }
 ];
 

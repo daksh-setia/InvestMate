@@ -9,7 +9,9 @@ const SCHEME_ALIASES = [
   { terms: ['jeevan jyoti', 'pmjjby', 'जीवन ज्योति'], match: 'jeevan-jyoti' },
   { terms: ['sukanya', 'ssy', 'girl child', 'beti', 'सुकन्या', 'बेटी'], match: 'sukanya' },
   { terms: ['shram yogi', 'pm-sym', 'pmsym', 'maan-dhan', 'maandhan', 'श्रम योगी', 'मान-धन', 'मानधन'], match: 'shram-yogi' },
-  { terms: ['ignoaps', 'old age', 'destitute', 'vriddha', 'वृद्धावस्था', 'इंदिरा गांधी'], match: 'ignoaps' }
+  { terms: ['ignoaps', 'old age', 'destitute', 'vriddha', 'वृद्धावस्था', 'इंदिरा गांधी'], match: 'ignoaps' },
+  { terms: ['pmay', 'awas', 'house', 'housing', 'home', 'आवास', 'मकान', 'घर'], match: 'awas' },
+  { terms: ['mgnrega', 'nrega', 'job card', 'employment', 'मनरेगा', 'नरेगा', 'रोज़गार', 'जॉब कार्ड'], match: 'mgnrega' }
 ];
 
 const INTENT_TERMS = {
@@ -82,6 +84,12 @@ const GROUP_QUERIES = [
     filter: (s) => ['health', 'social welfare'].includes(s.categoryName?.toLowerCase()),
     titleEn: 'Health & affordable insurance protection schemes:',
     titleHi: 'स्वास्थ्य व किफायती बीमा सुरक्षा योजनाएं:'
+  },
+  {
+    terms: ['housing', 'house', 'home', 'employment', 'job', 'आवास', 'मकान', 'रोज़गार'],
+    filter: (s) => ['housing', 'employment'].includes(s.categoryName?.toLowerCase()),
+    titleEn: 'Housing & rural employment welfare schemes:',
+    titleHi: 'आवास एवं ग्रामीण रोज़गार सुरक्षा योजनाएं:'
   }
 ];
 

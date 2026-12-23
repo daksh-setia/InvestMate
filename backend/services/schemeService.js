@@ -374,8 +374,19 @@ class SchemeService {
    * Create new scheme (Admin only)
    */
   static async createScheme(schemeData) {
+    const resolveCatName = (val) => (val && val.toLowerCase() === 'farmer' ? 'Agriculture' : val);
+
     if (isOfflineMode()) {
-      const cat = memoryStore.categories.find((c) => c._id.toString() === schemeData.category?.toString());
+      let cat = memoryStore.categories.find(
+        (c) =>
+          (schemeData.category && c._id.toString() === schemeData.category.toString()) ||
+          (schemeData.categoryName &&
+            (c.name.toLowerCase() === resolveCatName(schemeData.categoryName).toLowerCase() ||
+              c.slug === resolveCatName(schemeData.categoryName).toLowerCase()))
+      );
+      if (!cat && schemeData.categoryName) {
+        cat = { _id: `cat_${Date.now()}`, name: schemeData.categoryName };
+      }
       if (!cat) {
         const error = new Error('Category specified does not exist.');
         error.statusCode = 400;
@@ -393,7 +404,8 @@ class SchemeService {
       const newScheme = {
         _id: newId,
         slug,
-        categoryName: cat.name,
+        category: cat._id,
+        categoryName: schemeData.categoryName || cat.name,
         ...schemeData,
         lastVerifiedDate: new Date(),
         views: 0,
@@ -404,14 +416,23 @@ class SchemeService {
       return newScheme;
     }
 
-    const categoryDoc = await Category.findById(schemeData.category);
+    let categoryDoc = null;
+    if (schemeData.category) {
+      categoryDoc = await Category.findById(schemeData.category);
+    } else if (schemeData.categoryName) {
+      const lookup = resolveCatName(schemeData.categoryName);
+      categoryDoc = await Category.findOne({
+        $or: [{ slug: lookup.toLowerCase() }, { name: new RegExp(`^${lookup}$`, 'i') }]
+      });
+    }
     if (!categoryDoc) {
       const error = new Error('Category specified does not exist.');
       error.statusCode = 400;
       throw error;
     }
 
-    schemeData.categoryName = categoryDoc.name;
+    schemeData.category = categoryDoc._id;
+    schemeData.categoryName = schemeData.categoryName || categoryDoc.name;
     const existingScheme = await Scheme.findOne({ name: schemeData.name });
     if (existingScheme) {
       const error = new Error(`A scheme named "${schemeData.name}" already exists.`);

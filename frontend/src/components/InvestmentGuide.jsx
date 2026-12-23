@@ -149,6 +149,10 @@ export function InvestmentExtras({ lang, activeCalcTab, setActiveCalcTab }) {
                 </div>
               </div>
 
+              <div className="calc-bar-legend">
+                <span><i className="dot-invested" /> {ui.investedShare}: <b>{sipInvestedPct}%</b></span>
+                <span><i className="dot-gain" /> {ui.gainShare}: <b>{100 - sipInvestedPct}%</b></span>
+              </div>
               <div className="calc-bar" aria-hidden="true">
                 <div className="calc-bar-invested" style={{ width: `${sipInvestedPct}%` }} />
               </div>
@@ -230,11 +234,33 @@ export function InvestmentExtras({ lang, activeCalcTab, setActiveCalcTab }) {
                 </div>
               </div>
 
+              <div className="calc-bar-legend">
+                <span><i className="dot-invested" /> {ui.investedShare}: <b>{fdPrincipalPct}%</b></span>
+                <span><i className="dot-gain" /> {ui.gainShare}: <b>{100 - fdPrincipalPct}%</b></span>
+              </div>
               <div className="calc-bar" aria-hidden="true">
                 <div className="calc-bar-invested" style={{ width: `${fdPrincipalPct}%` }} />
               </div>
 
               <p className="calc-note">{ui.fdNote}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Quick FD vs PPF vs SSY Comparison Strip */}
+        {ui.compareItems && (
+          <div className="compare-strip">
+            <div className="compare-strip-title">{ui.compareTitle}</div>
+            <div className="compare-grid">
+              {ui.compareItems.map((item) => (
+                <div className="compare-card" key={item.name}>
+                  <b>{item.name}</b>
+                  <div><span>{ui.modalReturn}:</span> {item.rate}</div>
+                  <div><span>{ui.modalLockIn}:</span> {item.lockIn}</div>
+                  <div><span>{ui.modalRisk}:</span> {item.risk}</div>
+                  <div className="compare-tax">{item.tax}</div>
+                </div>
+              ))}
             </div>
           </div>
         )}

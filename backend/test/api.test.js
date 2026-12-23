@@ -276,11 +276,13 @@ describe('INVESTMATE API Suite (Automated Backend Tests)', () => {
     assert.match(followUpRes.body.data.reply, /How to Apply/i);
   });
 
-  test('21. Schemes & Documents should include complete Hindi translations and sector/income eligibility fields', async () => {
-    const res = await request(app).get('/api/schemes');
+  test('21. Schemes & Documents should include all 10 schemes (incl. PMAY & MGNREGA) with Hindi translations', async () => {
+    const res = await request(app).get('/api/schemes?limit=20');
     assert.equal(res.status, 200);
     const schemes = res.body.data;
-    assert.ok(schemes.length >= 8);
+    assert.ok(schemes.length >= 10, `Expected at least 10 schemes, got ${schemes.length}`);
+    assert.ok(schemes.some((s) => s.categoryName === 'Housing'), 'Missing Housing scheme');
+    assert.ok(schemes.some((s) => s.categoryName === 'Employment'), 'Missing Employment scheme');
     for (const s of schemes) {
       assert.ok(s.eligibilityCriteria?.workSector, `${s.name} missing workSector`);
       assert.ok(s.eligibilityCriteria?.incomeLimit, `${s.name} missing incomeLimit`);
@@ -293,6 +295,34 @@ describe('INVESTMATE API Suite (Automated Backend Tests)', () => {
     const docRes = await request(app).get(`/api/documents/${schemes[0]._id}`);
     assert.equal(docRes.status, 200);
     assert.ok(docRes.body.data.documents[0].hi?.name, 'Document checklist item missing Hindi translation');
+  });
+
+  test('22. Admin POST /api/schemes with categoryName and PUT /api/schemes/:id should create and edit scheme', async () => {
+    const createRes = await request(app)
+      .post('/api/schemes')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        name: 'PM Vishwakarma Test Scheme',
+        categoryName: 'Employment',
+        shortDescription: 'Support for traditional artisans and craftspeople.',
+        detailedExplanation: 'Provides toolkit and collateral-free support.',
+        benefits: ['Skill training support'],
+        requiredDocuments: ['Aadhaar Card'],
+        officialPortalUrl: 'https://pmvishwakarma.gov.in'
+      });
+
+    assert.equal(createRes.status, 201);
+    const newId = createRes.body.data._id;
+
+    const editRes = await request(app)
+      .put(`/api/schemes/${newId}`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({
+        shortDescription: 'Updated artisan support description.'
+      });
+
+    assert.equal(editRes.status, 200);
+    assert.equal(editRes.body.data.shortDescription, 'Updated artisan support description.');
   });
 
 });

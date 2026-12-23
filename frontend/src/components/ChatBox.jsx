@@ -22,8 +22,26 @@ const categoryToneMap = {
   "Social Welfare": "purple"
 };
 
-export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchemes = [] }) {
-  const [open, setOpen] = useState(false);
+export default function ChatBox({
+  lang,
+  t,
+  onSpeak,
+  onSelectScheme,
+  displaySchemes = [],
+  open: controlledOpen,
+  onToggle
+}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = typeof controlledOpen === "boolean";
+  const open = isControlled ? controlledOpen : internalOpen;
+  const setOpen = (valOrUpdater) => {
+    const next = typeof valOrUpdater === "function" ? valOrUpdater(open) : valOrUpdater;
+    if (isControlled && onToggle) {
+      onToggle(next);
+    } else {
+      setInternalOpen(next);
+    }
+  };
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [messages, setMessages] = useState([]);

@@ -75,11 +75,21 @@ const schemeValidationRules = [
     .notEmpty()
     .withMessage('Scheme name is required'),
   body('category')
+    .optional()
     .trim()
-    .notEmpty()
-    .withMessage('Category ID is required')
     .isMongoId()
     .withMessage('Category must be a valid MongoDB ObjectId'),
+  body('categoryName')
+    .optional()
+    .trim()
+    .notEmpty()
+    .withMessage('Category name cannot be empty'),
+  body().custom((value) => {
+    if (!value.category && !value.categoryName) {
+      throw new Error('Either category ID or categoryName is required');
+    }
+    return true;
+  }),
   body('shortDescription')
     .trim()
     .notEmpty()

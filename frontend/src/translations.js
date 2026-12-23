@@ -49,12 +49,17 @@ export const translations = {
       searchPlaceholder: "Search schemes by name or keywords...",
       btnUnderstand: "Understand this scheme",
       btnApply: "Apply / Official Site",
+      emptyTitle: "No matching scheme found",
+      emptyDesc: "Try searching a different keyword, clearing filters, or asking InvestMate Sahayak for help.",
+      clearFiltersBtn: "Clear Search & Filters",
+      askSahayakBtn: "Ask Sahayak",
       categories: {
         All: "All",
         Farmer: "Farmer",
         Health: "Health",
         Housing: "Housing",
         Pension: "Pension",
+        "Social Welfare": "Social Welfare",
         Education: "Education",
         Employment: "Employment"
       }
@@ -187,6 +192,7 @@ export const translations = {
       dashboard: "Admin Dashboard",
       overview: "Platform Overview",
       addScheme: "Add New Scheme",
+      editScheme: "Edit Scheme",
       deleteScheme: "Delete Scheme",
       totalSchemes: "Total Schemes",
       totalCategories: "Total Categories",
@@ -197,11 +203,15 @@ export const translations = {
       detailedDesc: "Detailed Explanation",
       benefits: "Key Benefits",
       eligibility: "Eligibility Criteria",
+      workSector: "Work Sector / Occupation",
+      incomeLimit: "Income Limit",
       portalUrl: "Official Portal URL (.gov.in)",
       save: "Save Scheme to MongoDB",
+      updateScheme: "Save Changes",
       cancel: "Cancel",
       confirmDelete: "Are you sure you want to delete this scheme?",
       addSuccess: "Scheme added successfully to MongoDB!",
+      updateSuccess: "Scheme updated successfully!",
       deleteSuccess: "Scheme deleted successfully."
     },
     chat: {
@@ -230,7 +240,7 @@ export const translations = {
   },
   hi: {
     nav: {
-      brand: "सहायक",
+      brand: "InvestMate (सहायक)",
       tagline: "आपका सरल मार्गदर्शक",
       home: "मुख्य पृष्ठ",
       schemes: "सरकारी योजनाएं",
@@ -278,12 +288,17 @@ export const translations = {
       searchPlaceholder: "योजना का नाम या शब्द खोजें...",
       btnUnderstand: "यह योजना समझें",
       btnApply: "आवेदन / आधिकारिक साइट",
+      emptyTitle: "कोई मिलती-जुलती योजना नहीं मिली",
+      emptyDesc: "कृपया दूसरा शब्द खोजें, फ़िल्टर हटाएं, या InvestMate सहायक से पूछें।",
+      clearFiltersBtn: "खोज व फ़िल्टर हटाएं",
+      askSahayakBtn: "सहायक से पूछें",
       categories: {
         All: "सभी",
         Farmer: "किसान",
         Health: "स्वास्थ्य",
         Housing: "आवास",
         Pension: "पेंशन",
+        "Social Welfare": "सामाजिक सुरक्षा",
         Education: "शिक्षा",
         Employment: "रोज़गार"
       }
@@ -416,6 +431,7 @@ export const translations = {
       dashboard: "प्रशासक डैशबोर्ड",
       overview: "प्लेटफ़ॉर्म स्थिति",
       addScheme: "नई योजना जोड़ें",
+      editScheme: "योजना संपादित करें",
       deleteScheme: "योजना हटाएं",
       totalSchemes: "कुल योजनाएं",
       totalCategories: "कुल श्रेणियां",
@@ -426,11 +442,15 @@ export const translations = {
       detailedDesc: "विस्तृत विवरण",
       benefits: "प्रमुख लाभ",
       eligibility: "पात्रता शर्तें",
+      workSector: "कार्य क्षेत्र / पेशा",
+      incomeLimit: "आय सीमा",
       portalUrl: "आधिकारिक पोर्टल लिंक (.gov.in)",
       save: "योजना डेटाबेस में सहेजें",
+      updateScheme: "परिवर्तन सहेजें",
       cancel: "रद्द करें",
       confirmDelete: "क्या आप वाकई इस योजना को हटाना चाहते हैं?",
       addSuccess: "योजना डेटाबेस में सफलतापूर्वक जोड़ी गई!",
+      updateSuccess: "योजना सफलतापूर्वक अपडेट की गई!",
       deleteSuccess: "योजना सफलतापूर्वक हटा दी गई।"
     },
     chat: {

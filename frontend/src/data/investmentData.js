@@ -345,6 +345,14 @@ export const investUiText = {
     principalLabel: "Principal Deposited",
     interestEarnedLabel: "Total Interest Earned",
     maturityLabel: "Estimated Maturity Value",
+    investedShare: "Principal Share",
+    gainShare: "Estimated Return Share",
+    compareTitle: "Quick Safe-Savings Comparison: FD vs PPF vs Sukanya Samriddhi (SSY)",
+    compareItems: [
+      { name: "Fixed Deposit (FD)", risk: "Low (DICGC ₹5L)", lockIn: "7 days – 10 yrs", rate: "~6.5% – 7.5% p.a.", tax: "Interest taxable" },
+      { name: "PPF (Govt Backed)", risk: "Very Low (Govt)", lockIn: "15 years", rate: "~7.1% p.a.", tax: "100% Tax-Free (EEE)" },
+      { name: "Sukanya Samriddhi (Girl Child)", risk: "Very Low (Govt)", lockIn: "21 years", rate: "8.2% p.a.", tax: "100% Tax-Free (EEE)" }
+    ],
     sipNote: "Illustration only: Mutual fund returns depend on market performance and are not guaranteed.",
     fdNote: "Calculated using standard Indian bank quarterly compounding. Verify exact tenure rates with your bank.",
     bankTableEyebrow: "BANK INTEREST RATE & PLATFORM GUIDE",
@@ -385,6 +393,14 @@ export const investUiText = {
     principalLabel: "जमा की गई मूल राशि",
     interestEarnedLabel: "कुल अर्जित ब्याज",
     maturityLabel: "मैच्योरिटी पर अनुमानित राशि",
+    investedShare: "मूल जमा हिस्सा",
+    gainShare: "ब्याज / लाभ हिस्सा",
+    compareTitle: "त्वरित तुलना: FD बनाम PPF बनाम सुकन्या समृद्धि (SSY)",
+    compareItems: [
+      { name: "फिक्स्ड डिपॉजिट (FD)", risk: "कम (₹5 लाख बीमा)", lockIn: "7 दिन – 10 वर्ष", rate: "~6.5% – 7.5% वार्षिक", tax: "ब्याज कर योग्य" },
+      { name: "PPF (सरकारी बचत)", risk: "बहुत कम (सरकारी)", lockIn: "15 वर्ष", rate: "~7.1% वार्षिक", tax: "100% टैक्स-फ्री (EEE)" },
+      { name: "सुकन्या समृद्धि (बेटियों हेतु)", risk: "बहुत कम (सरकारी)", lockIn: "21 वर्ष", rate: "8.2% वार्षिक", tax: "100% टैक्स-फ्री (EEE)" }
+    ],
     sipNote: "केवल शैक्षिक उदाहरण: म्यूचुअल फंड रिटर्न बाज़ार पर निर्भर करते हैं और गारंटीड नहीं होते।",
     fdNote: "भारतीय बैंकों की मानक तिमाही चक्रवृद्धि गणना पर आधारित। बुक करने से पहले बैंक की लाइव दर जांचें।",
     bankTableEyebrow: "बैंक ब्याज दर व बुकिंग मार्गदर्शिका",

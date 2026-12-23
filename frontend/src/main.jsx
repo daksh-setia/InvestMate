@@ -31,7 +31,9 @@ import {
   CheckSquare,
   Square,
   Lock,
-  RefreshCw
+  RefreshCw,
+  Pencil,
+  MessageCircle
 } from "lucide-react";
 import "./styles.css";
 import ChatBox from "./components/ChatBox.jsx";
@@ -98,6 +100,7 @@ function App() {
   const [toast, setToast] = useState("");
   const [selectedInvest, setSelectedInvest] = useState(null);
   const [activeCalcTab, setActiveCalcTab] = useState("sip");
+  const [chatOpen, setChatOpen] = useState(false);
 
   // Backend Schemes State
   const [dbSchemes, setDbSchemes] = useState([]);
@@ -118,12 +121,17 @@ function App() {
   const [adminModalOpen, setAdminModalOpen] = useState(false);
   const [adminStats, setAdminStats] = useState(null);
   const [isSubmittingScheme, setIsSubmittingScheme] = useState(false);
+  const [editingSchemeId, setEditingSchemeId] = useState(null);
   const [newScheme, setNewScheme] = useState({
     name: "",
-    categoryName: "Farmer",
+    categoryName: "Agriculture",
     shortDescription: "",
     detailedExplanation: "",
     benefits: "",
+    workSector: "",
+    incomeLimit: "",
+    lockInPeriod: "No lock-in period",
+    hiddenCharges: "₹0 hidden charges - Free government welfare scheme",
     officialPortalUrl: "https://"
   });
 
@@ -138,6 +146,20 @@ function App() {
     document.documentElement.lang = lang;
     localStorage.setItem("InvestMate_lang", lang);
   }, [lang]);
+
+  // Global Escape key handler for modals & mobile drawer
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") {
+        if (selected) setSelected(null);
+        if (authModalOpen) setAuthModalOpen(false);
+        if (adminModalOpen) setAdminModalOpen(false);
+        if (menu) setMenu(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected, authModalOpen, adminModalOpen, menu]);
 
   // Load and refresh schemes from MongoDB backend
   const fetchBackendSchemes = useCallback(async () => {
@@ -202,7 +224,16 @@ function App() {
     }
   }
 
-  const categoryKeys = ["All", "Farmer", "Health", "Housing", "Pension", "Education", "Employment"];
+  const categoryKeys = [
+    "All",
+    "Farmer",
+    "Health",
+    "Housing",
+    "Pension",
+    "Social Welfare",
+    "Education",
+    "Employment"
+  ];
 
   // Merge backend MongoDB schemes with the original curated frontend schemes, localized by current `lang`
   const displaySchemes = React.useMemo(() => {
@@ -385,8 +416,25 @@ function App() {
     setAuthError("");
   }
 
+  function resetSchemeForm() {
+    setEditingSchemeId(null);
+    setNewScheme({
+      name: "",
+      categoryName: "Agriculture",
+      shortDescription: "",
+      detailedExplanation: "",
+      benefits: "",
+      workSector: "",
+      incomeLimit: "",
+      lockInPeriod: "No lock-in period",
+      hiddenCharges: "₹0 hidden charges - Free government welfare scheme",
+      officialPortalUrl: "https://"
+    });
+  }
+
   // Open Admin Dashboard & Fetch Stats
   async function handleOpenAdmin() {
+    resetSchemeForm();
     setAdminModalOpen(true);
     try {
       const statsRes = await api.admin.getStats();
@@ -398,8 +446,34 @@ function App() {
     }
   }
 
-  // Admin: Create Scheme
-  async function handleCreateScheme(e) {
+  // Admin: Open Edit Modal pre-filled with existing scheme
+  async function handleStartEditScheme(schemeCard, e) {
+    if (e) e.stopPropagation();
+    const raw = schemeCard.raw || schemeCard;
+    setEditingSchemeId(raw._id);
+    setNewScheme({
+      name: raw.name || schemeCard.t || "",
+      categoryName: raw.categoryName || schemeCard.c || "Agriculture",
+      shortDescription: raw.shortDescription || schemeCard.d || "",
+      detailedExplanation: raw.detailedExplanation || raw.shortDescription || schemeCard.d || "",
+      benefits: (raw.benefits || schemeCard.info || []).join("\n"),
+      workSector: raw.eligibilityCriteria?.workSector || "",
+      incomeLimit: raw.eligibilityCriteria?.incomeLimit || "",
+      lockInPeriod: raw.finePrint?.lockInPeriod || "No lock-in period",
+      hiddenCharges: raw.finePrint?.hiddenCharges || "₹0 hidden charges - Free government welfare scheme",
+      officialPortalUrl: raw.officialPortalUrl || schemeCard.officialPortalUrl || "https://"
+    });
+    setAdminModalOpen(true);
+    try {
+      const statsRes = await api.admin.getStats();
+      if (statsRes?.success) setAdminStats(statsRes.data);
+    } catch {
+      // ignore stats error while opening edit modal
+    }
+  }
+
+  // Admin: Create or Update Scheme
+  async function handleSaveScheme(e) {
     e.preventDefault();
     setIsSubmittingScheme(true);
     try {
@@ -417,6 +491,9 @@ function App() {
         requiredDocuments: ["Aadhaar Card", "Bank Passbook"],
         officialPortalUrl: newScheme.officialPortalUrl || "https://india.gov.in",
         eligibilityCriteria: {
+          eligiblePersons: newScheme.shortDescription,
+          workSector: newScheme.workSector || "All eligible Indian citizens",
+          incomeLimit: newScheme.incomeLimit || "As per official scheme guidelines",
           rules: ["Resident Indian citizen meeting scheme criteria"]
         },
         applicationProcedure: {
@@ -424,9 +501,9 @@ function App() {
           steps: ["Visit official portal or CSC", "Submit required documents"]
         },
         finePrint: {
-          lockInPeriod: "No lock-in period",
+          lockInPeriod: newScheme.lockInPeriod || "No lock-in period",
           exitPenalties: "No exit penalties",
-          hiddenCharges: "₹0 hidden charges - Free government welfare scheme",
+          hiddenCharges: newScheme.hiddenCharges || "₹0 hidden charges - Free government welfare scheme",
           withdrawalConditions: "Direct Benefit Transfer (DBT) directly into bank account",
           expectedReturns: "Welfare grant / Subsidy",
           importantWarnings: [
@@ -435,23 +512,20 @@ function App() {
         }
       };
 
-      const res = await api.schemes.create(payload);
+      const res = editingSchemeId
+        ? await api.schemes.update(editingSchemeId, payload)
+        : await api.schemes.create(payload);
+
       if (res?.success) {
-        showToast(t.admin.addSuccess);
-        setNewScheme({
-          name: "",
-          categoryName: "Farmer",
-          shortDescription: "",
-          detailedExplanation: "",
-          benefits: "",
-          officialPortalUrl: "https://"
-        });
+        showToast(editingSchemeId ? t.admin.updateSuccess : t.admin.addSuccess);
+        resetSchemeForm();
+        if (editingSchemeId) setAdminModalOpen(false);
         fetchBackendSchemes();
         const updatedStats = await api.admin.getStats();
         if (updatedStats?.success) setAdminStats(updatedStats.data);
       }
     } catch (err) {
-      showToast(err.message || "Failed to create scheme");
+      showToast(err.message || "Failed to save scheme");
     } finally {
       setIsSubmittingScheme(false);
     }
@@ -662,6 +736,51 @@ function App() {
               {label}
             </a>
           ))}
+
+          {/* Mobile Menu Account & Admin Actions */}
+          <div className="mobile-nav-auth">
+            {currentUser ? (
+              <>
+                {currentUser.role === "admin" && (
+                  <button
+                    type="button"
+                    className="mobile-auth-btn admin"
+                    onClick={() => {
+                      setMenu(false);
+                      handleOpenAdmin();
+                    }}
+                  >
+                    <Lock size={15} />
+                    <span>{t.admin.dashboard}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="mobile-auth-btn"
+                  onClick={() => {
+                    setMenu(false);
+                    setAuthModalOpen(true);
+                  }}
+                >
+                  <User size={15} />
+                  <span>{currentUser.fullName}</span>
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="mobile-auth-btn"
+                onClick={() => {
+                  setMenu(false);
+                  setAuthTab("login");
+                  setAuthModalOpen(true);
+                }}
+              >
+                <LogIn size={15} />
+                <span>{t.auth.signIn}</span>
+              </button>
+            )}
+          </div>
         </nav>
 
         <div className="actions">
@@ -685,9 +804,9 @@ function App() {
             <span className="lang-badge">{t.nav.currentLangTag}</span>
           </button>
 
-          {/* User Account / Auth Button */}
+          {/* User Account / Auth Button (Desktop) */}
           {currentUser ? (
-            <div style={{ display: "flex", gap: "6px", alignItems: "center" }}>
+            <div className="desktop-only-auth" style={{ display: "flex", gap: "6px", alignItems: "center" }}>
               {currentUser.role === "admin" && (
                 <button
                   className="lang-toggle"
@@ -712,6 +831,7 @@ function App() {
             </div>
           ) : (
             <button
+              className="desktop-only-auth"
               onClick={() => {
                 setAuthTab("login");
                 setAuthModalOpen(true);
@@ -871,13 +991,22 @@ function App() {
                           </a>
                         )}
                         {currentUser?.role === "admin" && s._id && (
-                          <button
-                            className="danger-btn"
-                            onClick={(e) => handleDeleteScheme(s._id, e)}
-                            title="Delete Scheme (Admin)"
-                          >
-                            <Trash2 size={13} />
-                          </button>
+                          <>
+                            <button
+                              className="edit-btn"
+                              onClick={(e) => handleStartEditScheme(s, e)}
+                              title={t.admin.editScheme}
+                            >
+                              <Pencil size={12} />
+                            </button>
+                            <button
+                              className="danger-btn"
+                              onClick={(e) => handleDeleteScheme(s._id, e)}
+                              title={t.admin.deleteScheme}
+                            >
+                              <Trash2 size={13} />
+                            </button>
+                          </>
                         )}
                       </div>
                     </div>
@@ -885,6 +1014,34 @@ function App() {
                 );
               })}
             </div>
+
+            {!loadingSchemes && displaySchemes.length === 0 && (
+              <div className="empty-state-card">
+                <Search size={28} style={{ color: "var(--green)" }} />
+                <h3>{t.schemesSection.emptyTitle}</h3>
+                <p>{t.schemesSection.emptyDesc}</p>
+                <div className="empty-state-actions">
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => {
+                      setQuery("");
+                      setCat("All");
+                    }}
+                  >
+                    {t.schemesSection.clearFiltersBtn}
+                  </button>
+                  <button
+                    type="button"
+                    className="primary"
+                    onClick={() => setChatOpen(true)}
+                  >
+                    <MessageCircle size={16} />
+                    <span>{t.schemesSection.askSahayakBtn}</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </section>
 
           {/* Banner */}
@@ -1127,6 +1284,13 @@ function App() {
 
             <h2>{activeModalScheme.t}</h2>
             <p>{activeModalScheme.d}</p>
+
+            {loadingDetails && (
+              <div className="modal-loading-bar">
+                <RefreshCw size={14} className="spin" />
+                <span>{t.modal.loading}</span>
+              </div>
+            )}
 
             {activeModalScheme.detailedExplanation && (
               <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--muted)", lineHeight: 1.6 }}>
@@ -1567,27 +1731,38 @@ function App() {
             {/* Platform Overview Stats */}
             <div className="admin-stats-grid">
               <div className="admin-stat-card">
-                <div className="admin-stat-num">{adminStats?.totalSchemes ?? displaySchemes.length}</div>
+                <div className="admin-stat-num">{adminStats?.overview?.totalSchemes ?? adminStats?.totalSchemes ?? displaySchemes.length}</div>
                 <div className="admin-stat-label">{t.admin.totalSchemes}</div>
               </div>
               <div className="admin-stat-card">
-                <div className="admin-stat-num">{adminStats?.totalCategories ?? 6}</div>
+                <div className="admin-stat-num">{adminStats?.overview?.totalCategories ?? adminStats?.totalCategories ?? 7}</div>
                 <div className="admin-stat-label">{t.admin.totalCategories}</div>
               </div>
               <div className="admin-stat-card">
-                <div className="admin-stat-num">{adminStats?.verifiedSchemes ?? displaySchemes.length}</div>
+                <div className="admin-stat-num">{adminStats?.overview?.activeSchemes ?? adminStats?.verifiedSchemes ?? displaySchemes.length}</div>
                 <div className="admin-stat-label">{t.admin.verifiedSchemes}</div>
               </div>
             </div>
 
-            {/* Add New Government Scheme Form */}
+            {/* Add / Edit Government Scheme Form */}
             <div style={{ background: "var(--cream)", border: "1px solid var(--line)", borderRadius: "10px", padding: "18px" }}>
-              <div className="fineprint-title">
-                <Plus size={16} />
-                <span>{t.admin.addScheme}</span>
+              <div className="fineprint-title" style={{ justifyContent: "space-between" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  {editingSchemeId ? <Pencil size={15} /> : <Plus size={16} />}
+                  <span>{editingSchemeId ? t.admin.editScheme : t.admin.addScheme}</span>
+                </span>
+                {editingSchemeId && (
+                  <button
+                    type="button"
+                    className="demo-chip"
+                    onClick={resetSchemeForm}
+                  >
+                    {t.admin.cancel}
+                  </button>
+                )}
               </div>
 
-              <form onSubmit={handleCreateScheme}>
+              <form onSubmit={handleSaveScheme}>
                 <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: "10px" }}>
                   <div className="form-group">
                     <label className="form-label">{t.admin.schemeName}</label>
@@ -1608,10 +1783,11 @@ function App() {
                       value={newScheme.categoryName}
                       onChange={(e) => setNewScheme({ ...newScheme, categoryName: e.target.value })}
                     >
-                      <option value="Farmer">Farmer</option>
+                      <option value="Agriculture">Agriculture / Farmer</option>
                       <option value="Health">Health</option>
                       <option value="Housing">Housing</option>
                       <option value="Pension">Pension</option>
+                      <option value="Social Welfare">Social Welfare</option>
                       <option value="Education">Education</option>
                       <option value="Employment">Employment</option>
                     </select>
@@ -1628,6 +1804,50 @@ function App() {
                     onChange={(e) => setNewScheme({ ...newScheme, shortDescription: e.target.value })}
                     placeholder="Short description in simple language..."
                   />
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                  <div className="form-group">
+                    <label className="form-label">{t.admin.workSector}</label>
+                    <input
+                      className="form-input"
+                      type="text"
+                      value={newScheme.workSector}
+                      onChange={(e) => setNewScheme({ ...newScheme, workSector: e.target.value })}
+                      placeholder="e.g. Agriculture / Farmers"
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">{t.admin.incomeLimit}</label>
+                    <input
+                      className="form-input"
+                      type="text"
+                      value={newScheme.incomeLimit}
+                      onChange={(e) => setNewScheme({ ...newScheme, incomeLimit: e.target.value })}
+                      placeholder="e.g. Below ₹15,000/month"
+                    />
+                  </div>
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
+                  <div className="form-group">
+                    <label className="form-label">{t.modal.lockIn}</label>
+                    <input
+                      className="form-input"
+                      type="text"
+                      value={newScheme.lockInPeriod}
+                      onChange={(e) => setNewScheme({ ...newScheme, lockInPeriod: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">{t.modal.hiddenCharges}</label>
+                    <input
+                      className="form-input"
+                      type="text"
+                      value={newScheme.hiddenCharges}
+                      onChange={(e) => setNewScheme({ ...newScheme, hiddenCharges: e.target.value })}
+                    />
+                  </div>
                 </div>
 
                 <div className="form-group">
@@ -1658,8 +1878,8 @@ function App() {
                   style={{ width: "100%", marginTop: "8px" }}
                   disabled={isSubmittingScheme}
                 >
-                  {isSubmittingScheme ? <RefreshCw size={15} /> : <Plus size={15} />}
-                  <span>{t.admin.save}</span>
+                  {isSubmittingScheme ? <RefreshCw size={15} className="spin" /> : editingSchemeId ? <Pencil size={15} /> : <Plus size={15} />}
+                  <span>{editingSchemeId ? t.admin.updateScheme : t.admin.save}</span>
                 </button>
               </form>
             </div>
@@ -1686,6 +1906,8 @@ function App() {
         onSpeak={speak}
         onSelectScheme={handleSelectScheme}
         displaySchemes={displaySchemes}
+        open={chatOpen}
+        onToggle={setChatOpen}
       />
 
       {/* Toast Notification */}
