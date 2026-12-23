@@ -288,11 +288,11 @@ export function InvestmentExtras({ lang, activeCalcTab, setActiveCalcTab }) {
             <tbody>
               {bankComparisonData.map((row) => (
                 <tr key={row.bankEn}>
-                  <td><b>{lang === "hi" ? row.bankHi : row.bankEn}</b></td>
-                  <td><span className="rate-pill">{row.fdRate}</span></td>
-                  <td>{lang === "hi" ? row.seniorRateHi : row.seniorRate}</td>
-                  <td>{lang === "hi" ? row.bestForHi : row.bestForEn}</td>
-                  <td>
+                  <td data-label={ui.colBank}><b>{lang === "hi" ? row.bankHi : row.bankEn}</b></td>
+                  <td data-label={ui.colRegular}><span className="rate-pill">{row.fdRate}</span></td>
+                  <td data-label={ui.colSenior}>{lang === "hi" ? row.seniorRateHi : row.seniorRate}</td>
+                  <td data-label={ui.colBestFor}>{lang === "hi" ? row.bestForHi : row.bestForEn}</td>
+                  <td data-label={ui.colLink}>
                     <a
                       href={row.url}
                       target="_blank"

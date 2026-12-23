@@ -129,16 +129,16 @@ export function HealthInsuranceExtras({ lang, onOpenBuyingGuide, onSpeak }) {
             <tbody>
               {filteredInsurers.map((ins) => (
                 <tr key={ins.nameEn}>
-                  <td><b>{lang === "hi" ? ins.nameHi : ins.nameEn}</b></td>
-                  <td>
+                  <td data-label={ui.colInsurer}><b>{lang === "hi" ? ins.nameHi : ins.nameEn}</b></td>
+                  <td data-label={ui.colType}>
                     <span
                       className={`rate-pill ${ins.type === "private" ? "pill-private" : ins.type === "regulator" ? "pill-reg" : ""}`}
                     >
                       {lang === "hi" ? ins.badgeHi : ins.badgeEn}
                     </span>
                   </td>
-                  <td>{lang === "hi" ? ins.highlightsHi : ins.highlightsEn}</td>
-                  <td>
+                  <td data-label={ui.colHighlights}>{lang === "hi" ? ins.highlightsHi : ins.highlightsEn}</td>
+                  <td data-label={ui.colAction}>
                     <a
                       href={ins.url}
                       target="_blank"
