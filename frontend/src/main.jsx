@@ -38,6 +38,7 @@ import {
 import "./styles.css";
 import ChatBox from "./components/ChatBox.jsx";
 import { InvestmentExtras, InvestmentDetailModal } from "./components/InvestmentGuide.jsx";
+import { HealthInsuranceExtras, HealthBuyingModal } from "./components/HealthGuide.jsx";
 import {
   translations,
   schemesData,
@@ -101,6 +102,7 @@ function App() {
   const [selectedInvest, setSelectedInvest] = useState(null);
   const [activeCalcTab, setActiveCalcTab] = useState("sip");
   const [chatOpen, setChatOpen] = useState(false);
+  const [healthModalOpen, setHealthModalOpen] = useState(false);
 
   // Hanging Bookmark Hero Card Drag & Swing Physics
   const [bookmarkPressed, setBookmarkPressed] = useState(false);
@@ -1148,30 +1150,52 @@ function App() {
                 <div>
                   <b>{t.healthSection.govtTitle}</b>
                   <p>{t.healthSection.govtDesc}</p>
-                  <button
-                    onClick={() =>
-                      handleSelectScheme(
-                        displaySchemes.find(
-                          (s) =>
-                            (s.id || "").includes("ayushman") ||
-                            (s.t || "").toLowerCase().includes("ayushman")
-                        ) || currentSchemes[2]
-                      )
-                    }
-                  >
-                    {t.healthSection.govtBtn}
-                  </button>
+                  <div className="health-side-actions">
+                    <button
+                      onClick={() =>
+                        handleSelectScheme(
+                          displaySchemes.find(
+                            (s) =>
+                              (s.id || "").includes("ayushman") ||
+                              (s.t || "").toLowerCase().includes("ayushman")
+                          ) || currentSchemes[2]
+                        )
+                      }
+                    >
+                      {t.healthSection.govtBtn}
+                    </button>
+                    <a
+                      href="https://beneficiary.nha.gov.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card-apply-link"
+                    >
+                      <span>{lang === "hi" ? "पात्रता जांचें" : "Check PM-JAY"}</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
                 </div>
 
                 <div>
                   <b>{t.healthSection.pvtTitle}</b>
                   <p>{t.healthSection.pvtDesc}</p>
-                  <button onClick={() => speak(t.healthSection.pvtSpeech)}>
-                    {t.healthSection.pvtBtn}
-                  </button>
+                  <div className="health-side-actions">
+                    <button onClick={() => setHealthModalOpen(true)}>
+                      {lang === "hi" ? "खरीदने की प्रक्रिया व लिंक →" : "Buying guide & links →"}
+                    </button>
+                    <button onClick={() => speak(t.healthSection.pvtSpeech)}>
+                      {t.healthSection.pvtBtn}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
+
+            <HealthInsuranceExtras
+              lang={lang}
+              onOpenBuyingGuide={() => setHealthModalOpen(true)}
+              onSpeak={speak}
+            />
           </section>
 
           {/* Investment Section */}
@@ -1957,6 +1981,14 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Health Insurance Buying Guide Modal */}
+      <HealthBuyingModal
+        open={healthModalOpen}
+        lang={lang}
+        onClose={() => setHealthModalOpen(false)}
+        onSpeak={speak}
+      />
 
       {/* Investment & Savings Detail Modal */}
       <InvestmentDetailModal

@@ -421,15 +421,15 @@ function getLiteracyReply(q, lang) {
       }
     },
     {
-      terms: ['health insurance', 'private insurance', 'waiting period', 'exclusion', 'स्वास्थ्य बीमा', 'निजी बीमा'],
+      terms: ['health insurance', 'private insurance', 'waiting period', 'exclusion', 'arogya sanjeevani', 'room rent', 'co-pay', 'copay', 'health plan', 'स्वास्थ्य बीमा', 'निजी बीमा', 'आरोग्य संजीवनी'],
       en: {
         reply:
-          'Health Insurance Checklist (Before You Buy):\n• Check what treatments are covered and what exclusions apply.\n• Ask about waiting periods (especially for pre-existing diseases).\n• Verify cashless network hospitals near your town/village.\n• If eligible, check Ayushman Bharat (PM-JAY) first — it provides ₹5 Lakh/year free government cover!',
+          'Health Insurance Buying Guide:\n• Check Govt Free Cover First: Verify Ayushman Bharat PM-JAY (₹5L/year free for eligible & 70+ seniors) at beneficiary.nha.gov.in.\n• Standard Starter Plan: Check IRDAI’s Arogya Sanjeevani policy offered by PSU insurers (New India, United India, National, Oriental) and Private insurers (HDFC ERGO, ICICI Lombard, Star Health, Niva Bupa).\n• Fine-Print to Check: Look for No Room Rent Cap, 0% Co-pay if possible, PED waiting periods (max 3 yrs), and local cashless network hospitals. Scroll to the Health Protection section for direct official portals!',
         suggestions: ['Ayushman Bharat eligibility', 'Documents needed', 'Show all schemes']
       },
       hi: {
         reply:
-          'स्वास्थ्य बीमा लेने से पहले ज़रूरी जांच:\n• जांचें कि कौन सी बीमारियां कवर हैं और क्या शामिल नहीं है (Exclusions)।\n• पुरानी बीमारियों के लिए वेटिंग पीरियड पूछें।\n• अपने नजदीकी कैशलेस नेटवर्क अस्पतालों की सूची देखें।\n• यदि आप पात्र हैं, तो पहले आयुष्मान भारत (PM-JAY) जांचें — इसमें ₹5 लाख/वर्ष का मुफ़्त इलाज मिलता है!',
+          'स्वास्थ्य बीमा खरीदने की गाइड:\n• पहले मुफ़्त सरकारी बीमा जांचें: beneficiary.nha.gov.in पर आयुष्मान भारत PM-JAY (पात्र व 70+ वरिष्ठ नागरिकों को ₹5 लाख/वर्ष मुफ़्त) देखें।\n• मानक प्लान: सभी सरकारी PSU (New India, United India, National, Oriental) व निजी कंपनियों (HDFC ERGO, ICICI Lombard, Star Health, Niva Bupa) का IRDAI मानक "आरोग्य संजीवनी" प्लान देखें।\n• ज़रूरी शर्तें: No Room Rent Cap, कम या 0% Co-pay, वेटिंग पीरियड व नजदीकी कैशलेस अस्पताल जांचें। ऊपर "स्वास्थ्य सुरक्षा" सेक्शन में सीधे लिंक दिए गए हैं!',
         suggestions: ['आयुष्मान भारत पात्रता', 'कौन से दस्तावेज़ चाहिए?', 'सभी योजनाएं देखें']
       }
     },

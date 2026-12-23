@@ -185,3 +185,29 @@
   .calc-stat-grid, .platform-links-grid { grid-template-columns: 1fr; }
   .calc-stat.total { grid-column: span 1; }
 }
+
+/* Health Insurance Guide Extensions */
+.health-side-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.health-extras { margin-top: 28px; display: grid; gap: 24px; }
+.health-subpanel { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: 0 10px 30px rgba(23, 37, 29, 0.04); }
+.health-subhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
+.health-subhead h3 { font: 600 22px var(--font-heading); margin: 6px 0; color: var(--ink); }
+.health-subhead p { margin: 0; font-size: 13px; color: var(--muted); max-width: 560px; line-height: 1.6; }
+.health-plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.health-plan-card { background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+.health-plan-card h4 { font: 600 16px var(--font-heading); margin: 0; color: var(--ink); }
+.health-plan-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; flex: 1; }
+.health-plan-tip { font-size: 11px; font-weight: 600; color: var(--green); background: #fff; border: 1px solid #d5e6d3; border-radius: 6px; padding: 7px 9px; }
+.health-terms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.health-term-card { background: #faf8f2; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.health-term-card b { display: block; font: 600 13px var(--font-heading); color: var(--ink); margin-bottom: 6px; }
+.health-term-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.pill-private { background: #e5eff8; color: #3970a8; }
+.pill-reg { background: #eee7f7; color: #735496; }
+@media (max-width: 1000px) {
+  .health-plans-grid { grid-template-columns: 1fr 1fr; }
+  .health-terms-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .health-plans-grid, .health-terms-grid { grid-template-columns: 1fr; }
+}
