@@ -561,7 +561,7 @@ const schemeTranslationsHi = {
       'बिना किसी योगदान के 100% सरकारी अनुदान।'
     ],
     applicationProcedure: {
-      whereToApply: 'nsap.nic.in या ग्राम पंचायत कार्यालय / नगर पालिका / ब्लॉक कार्यालय',
+      whereToApply: 'nsap.dord.gov.in या ग्राम पंचायत कार्यालय / नगर पालिका / ब्लॉक कार्यालय',
       officialHelpline: '1800-111-555 (NSAP राष्ट्रीय हेल्पडेस्क)',
       processingFees: '₹0 (पूर्णतः निःशुल्क)',
       steps: [
@@ -641,11 +641,11 @@ const schemeTranslationsHi = {
       'स्वच्छ भारत मिशन के तहत शौचालय निर्माण हेतु ₹12,000 की अतिरिक्त सहायता।'
     ],
     applicationProcedure: {
-      whereToApply: 'pmayg.nic.in / pmaymis.gov.in या स्थानीय ग्राम पंचायत / ब्लॉक कार्यालय',
+      whereToApply: 'pmayg.dord.gov.in / pmaymis.gov.in या स्थानीय ग्राम पंचायत / ब्लॉक कार्यालय',
       officialHelpline: '1800-11-6446 (PMAY-G टोल-फ्री)',
       processingFees: '₹0 (पूर्णतः निःशुल्क — किसी बिचौलिये को पैसे न दें)',
       steps: [
-        'pmayg.nic.in (ग्रामीण) या pmaymis.gov.in (शहरी) पर लाभार्थी सूची में अपना नाम जांचें।',
+        'pmayg.dord.gov.in (ग्रामीण) या pmaymis.gov.in (शहरी) पर लाभार्थी सूची में अपना नाम जांचें।',
         'आधार कार्ड और बैंक पासबुक लेकर ग्राम पंचायत या ब्लॉक कार्यालय में सत्यापन कराएं।',
         'आवास सॉफ्ट (AwaasSoft) निरीक्षक द्वारा मौजूदा कच्चे मकान की जियो-टैग फोटो ली जाती है।',
         'नींव, लिंटर और छत निर्माण के चरणों के अनुसार किस्तें सीधे DBT से बैंक खाते में आती हैं।'
@@ -722,7 +722,7 @@ const schemeTranslationsHi = {
       'कार्यस्थल पर पीने का पानी, प्राथमिक चिकित्सा, बच्चों के लिए पालना घर; 5 किमी से दूर काम होने पर अतिरिक्त भत्ता।'
     ],
     applicationProcedure: {
-      whereToApply: 'स्थानीय ग्राम पंचायत कार्यालय या nrega.nic.in पर स्थिति देखें',
+      whereToApply: 'स्थानीय ग्राम पंचायत कार्यालय या nrega.dord.gov.in पर स्थिति देखें',
       officialHelpline: '1800-345-2244 / राज्य मनरेगा टोल-फ्री हेल्पलाइन',
       processingFees: '₹0 (जॉब कार्ड और काम पंजीकरण 100% निःशुल्क)',
       steps: [

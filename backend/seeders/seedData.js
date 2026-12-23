@@ -140,7 +140,7 @@ const schemesData = [
       officialHelpline: '155261 / 011-24300606 (Toll Free)',
       processingFees: '₹0 (Free on portal; standard CSC nominal processing fee of max ₹15 apply)'
     },
-    officialPortalUrl: 'https://pmkisan.gov.in/',
+    officialPortalUrl: 'https://www.myscheme.gov.in/schemes/pm-kisan',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'No lock-in period. Benefits continue as long as eligibility conditions are met.',
@@ -203,7 +203,7 @@ const schemesData = [
       officialHelpline: '14555 (National Health Authority Toll Free)',
       processingFees: '₹0 (Completely Free of cost)'
     },
-    officialPortalUrl: 'https://pmjay.gov.in/',
+    officialPortalUrl: 'https://beneficiary.nha.gov.in/',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'No lock-in period. Card remains active as long as the scheme is funded.',
@@ -266,7 +266,7 @@ const schemesData = [
       officialHelpline: '1800-110-069 (PFRDA Toll Free)',
       processingFees: '₹0 enrollment fee'
     },
-    officialPortalUrl: 'https://www.npscra.nsdl.co.in/',
+    officialPortalUrl: 'https://www.npscra.proteantech.in/',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'Lock-in until the subscriber attains 60 years of age.',
@@ -325,7 +325,7 @@ const schemesData = [
       officialHelpline: '1800-180-1111 (National Toll-free)',
       processingFees: '₹20 annual insurance premium'
     },
-    officialPortalUrl: 'https://www.jansuraksha.gov.in/',
+    officialPortalUrl: 'https://www.myscheme.gov.in/schemes/pmsby',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'Annual renewable contract (June 1 to May 31).',
@@ -383,7 +383,7 @@ const schemesData = [
       officialHelpline: '1800-180-1111',
       processingFees: '₹436 annual premium'
     },
-    officialPortalUrl: 'https://www.jansuraksha.gov.in/',
+    officialPortalUrl: 'https://www.myscheme.gov.in/schemes/pmjjby',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'Annual renewable term cover (1st June to 31st May).',
@@ -444,7 +444,7 @@ const schemesData = [
       officialHelpline: '1800-266-6868 (India Post Toll Free)',
       processingFees: '₹0 (No account opening fee)'
     },
-    officialPortalUrl: 'https://www.indiapost.gov.in/',
+    officialPortalUrl: 'https://www.myscheme.gov.in/schemes/ssy',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'Account matures 21 years from the date of account opening, or upon marriage of the girl child after she turns 18.',
@@ -566,7 +566,7 @@ const schemesData = [
       officialHelpline: '1800-111-555 (NSAP National Helpdesk)',
       processingFees: '₹0 (Completely Free)'
     },
-    officialPortalUrl: 'https://nsap.nic.in/',
+    officialPortalUrl: 'https://nsap.dord.gov.in/',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'N/A - Non-contributory welfare pension.',
@@ -624,11 +624,11 @@ const schemesData = [
         'Geo-tagged photo of existing kutcha house/site is captured by official AwaasSoft inspector.',
         'Installments are credited directly via DBT at plinth, lintel, and roof completion stages.'
       ],
-      whereToApply: 'pmayg.nic.in / pmaymis.gov.in or Gram Panchayat Office',
+      whereToApply: 'pmayg.dord.gov.in / pmaymis.gov.in or Gram Panchayat Office',
       officialHelpline: '1800-11-6446 (PMAY-G Toll Free)',
       processingFees: '₹0 (Completely Free — Never pay middlemen for inclusion)'
     },
-    officialPortalUrl: 'https://pmayg.nic.in/',
+    officialPortalUrl: 'https://pmayg.dord.gov.in/',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'House built under PMAY cannot be sold or transferred for a minimum lock-in period specified by state housing guidelines (typically 5 years).',
@@ -686,11 +686,11 @@ const schemesData = [
         'Submit a dated receipt for "Demand for Work" whenever you need employment.',
         'Attendance is recorded on site and wages are credited directly to your bank/post office account within 15 days.'
       ],
-      whereToApply: 'Local Gram Panchayat Office or view status on nrega.nic.in',
+      whereToApply: 'Local Gram Panchayat Office or view status on nrega.dord.gov.in',
       officialHelpline: '1800-345-2244 / State MGNREGA Toll-Free Helpline',
       processingFees: '₹0 (Job Card & work registration are 100% Free)'
     },
-    officialPortalUrl: 'https://nrega.nic.in/',
+    officialPortalUrl: 'https://nrega.dord.gov.in/',
     status: 'Active',
     finePrint: {
       lockInPeriod: 'No lock-in period — demand-driven employment whenever needed.',

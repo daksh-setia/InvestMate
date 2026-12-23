@@ -22,7 +22,7 @@ export const investmentDetails = {
       ],
       bestPlatforms: [
         { name: "State Bank of India (SBI)", note: "Largest rural & urban branch network", url: "https://sbi.co.in/web/personal-banking/accounts/saving-account" },
-        { name: "India Post Payments Bank", note: "Doorstep banking via local Post Office", url: "https://www.ippbonline.com/" },
+        { name: "India Post Payments Bank (India Post)", note: "Doorstep banking via local Post Office", url: "https://www.indiapost.gov.in/" },
         { name: "PM Jan Dhan Portal", note: "Zero-balance welfare bank account info", url: "https://pmjdy.gov.in/" }
       ],
       warning: "Never share your UPI PIN, ATM PIN, or OTP with anyone over phone calls."
@@ -43,7 +43,7 @@ export const investmentDetails = {
       ],
       bestPlatforms: [
         { name: "SBI Fixed Deposit", note: "Trusted govt-backed bank (~6.5%–7.1%*)", url: "https://sbi.co.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits" },
-        { name: "India Post Time Deposit", note: "100% Sovereign Guarantee (~6.9%–7.5%*)", url: "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx" },
+        { name: "India Post Time Deposit", note: "100% Sovereign Guarantee (~6.9%–7.5%*)", url: "https://www.indiapost.gov.in/" },
         { name: "HDFC Bank FD", note: "Quick online booking (~6.6%–7.4%*)", url: "https://www.hdfcbank.com/personal/save/deposits/fixed-deposit-interest-rate" },
         { name: "ICICI Bank FD", note: "Flexible tenure & iMobile app (~6.7%–7.25%*)", url: "https://www.icicibank.com/personal-banking/deposits/fixed-deposit/fd-interest-rates" }
       ],
@@ -66,7 +66,7 @@ export const investmentDetails = {
       bestPlatforms: [
         { name: "India Post PPF", note: "Available at post offices nationwide", url: "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx" },
         { name: "SBI Online PPF", note: "Open & manage via YONO / OnlineSBI", url: "https://sbi.co.in/web/personal-banking/investments-deposits/govt-schemes/ppf" },
-        { name: "National Savings Institute", note: "Official Govt rules & current rates", url: "https://www.nsiindia.gov.in/" }
+        { name: "National Savings Institute / MyScheme PPF", note: "Official Govt rules & current rates", url: "https://www.myscheme.gov.in/schemes/ppf" }
       ],
       warning: "Missing the ₹500 annual minimum deposit makes the account inactive (₹50/year revival penalty)."
     },
@@ -150,7 +150,7 @@ export const investmentDetails = {
       ],
       bestPlatforms: [
         { name: "स्टेट बैंक ऑफ इंडिया (SBI)", note: "गाँव व शहर में सबसे बड़ा नेटवर्क", url: "https://sbi.co.in/web/personal-banking/accounts/saving-account" },
-        { name: "इंडिया पोस्ट पेमेंट्स बैंक", note: "डाकघर द्वारा घर-द्वार बैंकिंग", url: "https://www.ippbonline.com/" },
+        { name: "इंडिया पोस्ट (डाकघर बैंकिंग)", note: "डाकघर द्वारा घर-द्वार बैंकिंग", url: "https://www.indiapost.gov.in/" },
         { name: "पीएम जन धन पोर्टल", note: "जीरो-बैलेंस खाते की आधिकारिक जानकारी", url: "https://pmjdy.gov.in/" }
       ],
       warning: "फोन कॉल या SMS पर किसी को भी अपना UPI पिन, ATM पिन या OTP न बताएं।"
@@ -194,7 +194,7 @@ export const investmentDetails = {
       bestPlatforms: [
         { name: "इंडिया पोस्ट PPF", note: "देश के हर डाकघर में उपलब्ध", url: "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx" },
         { name: "SBI ऑनलाइन PPF", note: "YONO / नेटबैंकिंग से खोलें", url: "https://sbi.co.in/web/personal-banking/investments-deposits/govt-schemes/ppf" },
-        { name: "राष्ट्रीय बचत संस्थान", note: "सरकारी नियम व वर्तमान ब्याज दरें", url: "https://www.nsiindia.gov.in/" }
+        { name: "राष्ट्रीय बचत संस्थान / MyScheme PPF", note: "सरकारी नियम व वर्तमान ब्याज दरें", url: "https://www.myscheme.gov.in/schemes/ppf" }
       ],
       warning: "साल में न्यूनतम ₹500 जमा न करने पर खाता निष्क्रिय हो जाता है (₹50 प्रति वर्ष पुनः सक्रिय शुल्क)।"
     },
@@ -272,7 +272,7 @@ export const bankComparisonData = [
     seniorRateHi: "सरकारी दर (5Y TD पर 7.5% / SCSS पर 8.2%)",
     bestForEn: "100% Govt Guarantee & village doorstep access",
     bestForHi: "100% भारत सरकार की गारंटी व हर गाँव में उपलब्ध",
-    url: "https://www.indiapost.gov.in/Financial/Pages/Content/Post-Office-Saving-Schemes.aspx"
+    url: "https://www.indiapost.gov.in/"
   },
   {
     bankEn: "State Bank of India (SBI)",

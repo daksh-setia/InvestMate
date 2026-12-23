@@ -101,8 +101,9 @@ export const translations = {
     learnSection: {
       eyebrow: "LEARN",
       title: "Small lessons. Useful knowledge.",
-      desc: "Learn one concept at a time in everyday language.",
-      btnListen: "🔊 Listen"
+      desc: "Learn one practical concept at a time in everyday language.",
+      btnListen: "🔊 Listen",
+      keyTipLabel: "Key Takeaway"
     },
     docsSection: {
       eyebrow: "DOCUMENT CHECKLIST",
@@ -340,8 +341,9 @@ export const translations = {
     learnSection: {
       eyebrow: "सीखें",
       title: "छोटे सबक। उपयोगी जानकारी।",
-      desc: "रोज़मर्रा की आसान भाषा में एक-एक करके समझें।",
-      btnListen: "🔊 सुनें"
+      desc: "रोज़मर्रा की आसान भाषा में एक-एक करके ज़रूरी आर्थिक नियम समझें।",
+      btnListen: "🔊 सुनें",
+      keyTipLabel: "मुख्य बात"
     },
     docsSection: {
       eyebrow: "दस्तावेज़ चेकलिस्ट",
@@ -487,7 +489,7 @@ export const schemesData = {
       c: "Farmer",
       d: "Direct income support of ₹6,000 per year in 3 equal instalments for eligible landholding farmer families.",
       tone: "green",
-      officialPortalUrl: "https://pmkisan.gov.in/",
+      officialPortalUrl: "https://www.myscheme.gov.in/schemes/pm-kisan",
       info: [
         "Check current land eligibility before applying.",
         "Keep Aadhaar, land record (Khatauni) and active bank details ready.",
@@ -500,7 +502,7 @@ export const schemesData = {
       c: "Housing",
       d: "Explore government housing assistance programmes for pukka houses with basic amenities.",
       tone: "orange",
-      officialPortalUrl: "https://pmayg.nic.in/",
+      officialPortalUrl: "https://pmayg.dord.gov.in/",
       info: [
         "Eligibility depends on SECC list / rural deprivation criteria.",
         "Direct benefit transfer (DBT) directly into beneficiary bank account.",
@@ -526,7 +528,7 @@ export const schemesData = {
       c: "Pension",
       d: "Guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60 for unorganised sector workers.",
       tone: "purple",
-      officialPortalUrl: "https://www.npscra.nsdl.co.in/",
+      officialPortalUrl: "https://www.npscra.proteantech.in/",
       info: [
         "Available to all Indian citizens aged 18 to 40 years with a savings bank account.",
         "Auto-debit facility from bank account ensures consistent contributions.",
@@ -552,7 +554,7 @@ export const schemesData = {
       c: "Employment",
       d: "Guaranteed 100 days of wage employment in a financial year to rural adult household members.",
       tone: "teal",
-      officialPortalUrl: "https://nrega.nic.in/",
+      officialPortalUrl: "https://nrega.dord.gov.in/",
       info: [
         "Demand-driven programme: apply to Gram Panchayat for Job Card.",
         "Wages directly credited to bank/post office account within 15 days.",
@@ -568,7 +570,7 @@ export const schemesData = {
       cLabel: "किसान",
       d: "पात्र किसान परिवारों के लिए प्रति वर्ष ₹6,000 की प्रत्यक्ष आर्थिक सहायता (₹2,000 की 3 किस्तें)।",
       tone: "green",
-      officialPortalUrl: "https://pmkisan.gov.in/",
+      officialPortalUrl: "https://www.myscheme.gov.in/schemes/pm-kisan",
       eligibilityCriteria: {
         eligiblePersons: "अपने नाम पर खेती योग्य भूमि रखने वाले सभी किसान परिवार।",
         workSector: "कृषि एवं खेती क्षेत्र",
@@ -588,7 +590,7 @@ export const schemesData = {
       cLabel: "आवास",
       d: "पात्र ग्रामीण और शहरी परिवारों के लिए पक्के मकान के निर्माण हेतु सीधी सरकारी वित्तीय सहायता।",
       tone: "orange",
-      officialPortalUrl: "https://pmayg.nic.in/",
+      officialPortalUrl: "https://pmayg.dord.gov.in/",
       eligibilityCriteria: {
         eligiblePersons: "कच्चे मकान में रहने वाले या बेघर ग्रामीण/शहरी परिवार (SECC 2011 सूची आधारित)।",
         workSector: "सभी क्षेत्र (ग्रामीण व शहरी कम आय वाले परिवार)",
@@ -628,7 +630,7 @@ export const schemesData = {
       cLabel: "पेंशन",
       d: "असंगठित क्षेत्र के कामगारों के लिए 60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 की निश्चित मासिक पेंशन।",
       tone: "purple",
-      officialPortalUrl: "https://www.npscra.nsdl.co.in/",
+      officialPortalUrl: "https://www.npscra.proteantech.in/",
       eligibilityCriteria: {
         eligiblePersons: "बचत बैंक खाता रखने वाले 18 से 40 वर्ष के भारतीय नागरिक।",
         workSector: "असंगठित क्षेत्र (मज़दूर, किसान, छोटे व्यापारी)",
@@ -668,7 +670,7 @@ export const schemesData = {
       cLabel: "रोज़गार",
       d: "ग्रामीण परिवारों के वयस्क सदस्यों को एक वित्तीय वर्ष में कम से कम 100 दिनों के अकुशल रोज़गार की कानूनी गारंटी।",
       tone: "teal",
-      officialPortalUrl: "https://nrega.nic.in/",
+      officialPortalUrl: "https://nrega.dord.gov.in/",
       eligibilityCriteria: {
         eligiblePersons: "ग्रामीण परिवार के वे वयस्क सदस्य जो अकुशल शारीरिक श्रम करने को तैयार हों।",
         workSector: "ग्रामीण अकुशल श्रम एवं ग्राम विकास कार्य",
@@ -705,20 +707,98 @@ export const investData = {
 
 export const lessonsData = {
   en: [
-    ["What is a government scheme?", "A government programme designed to provide support, services, subsidies or benefits to eligible people."],
-    ["What is health insurance?", "Insurance can cover eligible medical expenses according to policy terms, limits and exclusions."],
-    ["What is an FD?", "You deposit money with a bank for a chosen tenure and receive interest according to the applicable rate."],
-    ["What is SIP?", "A SIP lets you invest a fixed amount regularly in a mutual fund. Returns are not guaranteed."],
-    ["Why keep an emergency fund?", "It helps handle unexpected expenses without selling long-term investments at a bad time."],
-    ["What documents are common?", "Depending on the service: identity, address, bank, income/certificates and photographs may be needed."]
+    [
+      "What is a government scheme?",
+      "A government welfare scheme is an official programme designed to give eligible citizens direct cash support, free healthcare, pensions, scholarships, or housing subsidies. Most modern schemes transfer funds straight into your Aadhaar-seeded bank account through Direct Benefit Transfer (DBT) so middlemen cannot cut commissions.",
+      "Always check eligibility & apply free on .gov.in portals or authorized CSCs."
+    ],
+    [
+      "What is health insurance?",
+      "Health insurance is a contract where an insurer (or Government under PM-JAY) pays eligible hospital bills, surgeries, medicines, and tests up to a fixed yearly limit. Before choosing any policy, check room-rent limits, waiting periods for existing illnesses, excluded treatments, and whether nearby hospitals support cashless billing.",
+      "Eligible rural/70+ families get ₹5 Lakh/year free cover under Ayushman Bharat."
+    ],
+    [
+      "What is a Fixed Deposit (FD)?",
+      "In an FD, you deposit a lump sum in a bank or Post Office for a chosen tenure (7 days to 10 years) at a locked interest rate. Senior citizens usually earn an extra +0.50% interest. Bank deposits up to ₹5 Lakh per bank are insured by RBI's DICGC, while Post Office deposits carry 100% Government guarantee.",
+      "Breaking an FD before maturity usually deducts ~0.5%–1% interest penalty."
+    ],
+    [
+      "What are Mutual Funds & SIP?",
+      "A Systematic Investment Plan (SIP) lets you invest a fixed small amount (from ₹500/month) regularly into a professionally managed mutual fund. Because money goes into stocks or bonds, values move up and down with the market. Over 5–10+ years, compounding and rupee-cost averaging can help build wealth, though returns are never guaranteed.",
+      "Use Direct Plans via MFCentral/AMCs and invest only long-term money."
+    ],
+    [
+      "Why keep an emergency fund?",
+      "Unexpected medical bills, crop delays, or job gaps happen without warning. Keeping 3 to 6 months of basic household expenses in a Savings Account or sweep-in FD prevents you from taking high-interest informal loans or breaking long-term investments at a loss.",
+      "Build your emergency safety cash first before starting risky market investments."
+    ],
+    [
+      "What documents are commonly needed?",
+      "Almost every scheme or bank account requires 4 basics: Aadhaar Card (with an active mobile number for OTP), an Aadhaar-seeded Bank Passbook (NPCI mapped), Address/Ration proof, and Passport photos. Depending on the scheme, Income, Land (Khatauni), BPL, or Birth certificates may also be asked.",
+      "Never hand over original documents or OTPs to unauthorized agents."
+    ],
+    [
+      "How to spot fraud & middlemen?",
+      "Fraudsters often call pretending to be bank or scheme officers offering 'fast approval' or 'lottery prizes' if you pay a fee or share an OTP. Real government portals end in .gov.in or .nic.in, never ask for PIN/OTP over phone calls, and charge ₹0 to receive DBT scheme money.",
+      "If anyone asks for money or OTP to release a benefit, hang up immediately."
+    ],
+    [
+      "What is Inflation & Real Return?",
+      "Inflation means everyday prices (food, fuel, medicine) rise every year. If items cost 5% more each year and your cash sits idle at home earning 0%, its buying power shrinks. Comparing an account's interest rate minus inflation helps you see whether your money is truly growing.",
+      "Idle cash loses value; safe bank/Post Office interest helps protect buying power."
+    ],
+    [
+      "Why add a Nominee & complete KYC?",
+      "Every Bank Account, FD, PPF, APY, and Insurance policy asks for a Nominee (spouse, child, or parent). If anything unexpected happens to the account holder, having a registered nominee lets your family claim the funds quickly without painful court delays. Keeping Aadhaar/PAN KYC updated prevents account freezes.",
+      "Always verify your Nominee name is printed or recorded on every account."
+    ]
   ],
   hi: [
-    ["सरकारी योजना क्या है?", "पात्र लोगों को सहायता, सेवाएं, सब्सिडी या वित्तीय लाभ देने के लिए बनाई गई सरकार की विशेष योजना।"],
-    ["स्वास्थ्य बीमा क्या है?", "बीमा पॉलिसी की शर्तों, सीमाओं और नियमों के अनुसार मान्य अस्पताल व चिकित्सा खर्चों को कवर करता है।"],
-    ["एफडी (FD) क्या है?", "आप एक तय समय के लिए बैंक में पैसे जमा करते हैं और लागू दर के अनुसार निश्चित ब्याज पाते हैं।"],
-    ["एसआईपी (SIP) क्या है?", "एसआईपी आपको म्यूचुअल फंड में नियमित रूप से एक निश्चित राशि निवेश करने की सुविधा देता है। इसमें रिटर्न की गारंटी नहीं होती।"],
-    ["आपातकालीन फंड क्यों ज़रूरी है?", "यह अप्रत्याशित खर्चों से निपटने में मदद करता है ताकि बुरे समय में आपको लंबी अवधि के निवेश न बेचने पड़ें।"],
-    ["कौन से दस्तावेज़ आमतौर पर चाहिए?", "सेवा के आधार पर: पहचान पत्र, पते का प्रमाण, बैंक खाता, आय प्रमाण पत्र और फोटो की ज़रूरत हो सकती है।"]
+    [
+      "सरकारी योजना क्या है?",
+      "सरकारी कल्याण योजना सरकार का एक आधिकारिक कार्यक्रम है जो पात्र नागरिकों को सीधी आर्थिक सहायता, मुफ़्त इलाज, पेंशन, छात्रवृत्ति या आवास सब्सिडी देता है। आज अधिकतर योजनाओं का पैसा Direct Benefit Transfer (DBT) से सीधे आपके आधार-लिंक्ड बैंक खाते में आता है ताकि कोई बिचौलिया कमीशन न काट सके।",
+      "हमेशा .gov.in पोर्टल या अधिकृत CSC केंद्र से ही निःशुल्क आवेदन करें।"
+    ],
+    [
+      "स्वास्थ्य बीमा क्या है?",
+      "स्वास्थ्य बीमा एक सुरक्षा अनुबंध है जिसमें बीमारी या दुर्घटना में भर्ती होने पर अस्पताल का खर्च, दवाइयां और जांच कवर होती हैं। पॉलिसी लेने से पहले वेटिंग पीरियड, कौन सी बीमारियां शामिल नहीं हैं (Exclusions), कमरे का किराया नियम और नजदीकी कैशलेस अस्पतालों की सूची ज़रूर जांचें।",
+      "पात्र ग्रामीण व 70+ वर्ष के परिवारों को आयुष्मान भारत में ₹5 लाख/वर्ष मुफ़्त इलाज मिलता है।"
+    ],
+    [
+      "एफडी (FD) क्या होती है?",
+      "फिक्स्ड डिपॉजिट (FD) में आप बैंक या डाकघर में 7 दिन से 10 साल के लिए तय ब्याज दर पर एकमुश्त पैसा जमा करते हैं। वरिष्ठ नागरिकों को आमतौर पर +0.50% अतिरिक्त ब्याज मिलता है। अनुसूचित बैंकों में ₹5 लाख तक की जमा RBI के DICGC द्वारा सुरक्षित होती है और डाकघर में 100% सरकारी गारंटी मिलती है।",
+      "तय समय से पहले FD तोड़ने पर ~0.5%–1% ब्याज जुर्माना कट सकता है।"
+    ],
+    [
+      "म्यूचुअल फंड और एसआईपी (SIP) क्या है?",
+      "SIP के ज़रिए आप हर महीने एक छोटी निश्चित राशि (₹500 से शुरू) नियमित रूप से म्यूचुअल फंड में लगाते हैं। यह पैसा शेयर या बॉन्ड बाज़ार में जाता है, इसलिए बाज़ार के साथ इसका मूल्य घट-बढ़ सकता है और रिटर्न गारंटीड नहीं होता। हालांकि 5–10+ वर्षों की लंबी अवधि में यह महंगाई से आगे बढ़ने में मदद कर सकता है।",
+      "केवल लंबी अवधि का पैसा लगाएं और आपातकालीन फंड इसमें न डालें।"
+    ],
+    [
+      "आपातकालीन फंड क्यों ज़रूरी है?",
+      "अचानक बीमारी, फसल में नुकसान या काम बंद होने जैसी परिस्थितियां कभी भी आ सकती हैं। अपने बचत खाते में 3 से 6 महीने के घर खर्च के बराबर पैसा अलग रखने से आपको मुसीबत में महंगे ब्याज पर कर्ज़ नहीं लेना पड़ता और न ही लंबी अवधि की बचत तोड़नी पड़ती है।",
+      "किसी भी बड़े निवेश से पहले अपनी आपातकालीन सुरक्षा राशि तैयार करें।"
+    ],
+    [
+      "आमतौर पर कौन से दस्तावेज़ चाहिए?",
+      "लगभग हर सरकारी योजना और बैंक काम के लिए 4 बुनियादी दस्तावेज़ ज़रूरी होते हैं: आधार कार्ड (मोबाइल नंबर लिंक), आधार-सीडेड बैंक पासबुक (NPCI मैप्ड), राशन कार्ड/पते का प्रमाण और पासपोर्ट फोटो। योजना के हिसाब से आय, ज़मीन (खतौनी), BPL या जन्म प्रमाण पत्र भी मांगा जा सकता है।",
+      "अपने मूल दस्तावेज़ या OTP कभी भी अनजान एजेंट को न दें।"
+    ],
+    [
+      "बिचौलियों और धोखाधड़ी से कैसे बचें?",
+      "ठग अक्सर बैंक या सरकारी अधिकारी बनकर फोन करते हैं और 'तुरंत किस्त दिलाने' या 'इनाम' के नाम पर पैसे या OTP मांगते हैं। असली सरकारी वेबसाइट .gov.in या .nic.in पर होती है, कभी फोन पर OTP/पिन नहीं पूछती और DBT लाभ पाने के लिए ₹0 शुल्क लेती है।",
+      "यदि कोई पैसा दिलाने के लिए OTP या फीस मांगे, तो तुरंत फोन काट दें।"
+    ],
+    [
+      "महंगाई (Inflation) और असली मुनाफ़ा क्या है?",
+      "महंगाई का मतलब है कि हर साल राशन, दवाई और ज़रूरत की चीज़ों के दाम बढ़ना। यदि घर पर नकद पैसा बिना ब्याज के रखा रहे और महंगाई 5% बढ़े, तो उस पैसे की खरीदने की ताकत हर साल कम होती है। बैंक FD या PPF का ब्याज आपके पैसे की कीमत बचाए रखने में मदद करता है।",
+      "घर में बेकार पड़ा कैश समय के साथ अपनी ताकत खो देता है; सुरक्षित खाते में ब्याज पाएं।"
+    ],
+    [
+      "नॉमिनी (Nominee) और KYC क्यों ज़रूरी है?",
+      "हर बैंक खाता, FD, PPF, अटल पेंशन और बीमा में नॉमिनी (परिवार का सदस्य) जोड़ना बहुत ज़रूरी है। खाताधारक के साथ अनहोनी होने पर नॉमिनी को बिना लंबी कानूनी प्रक्रिया के पैसा आसानी से मिल जाता है। साथ ही समय-समय पर KYC अपडेट रखने से खाता बंद नहीं होता।",
+      "सुनिश्चित करें कि आपके हर बैंक व बचत खाते में नॉमिनी का नाम दर्ज हो।"
+    ]
   ]
 };
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Search,
@@ -101,6 +101,49 @@ function App() {
   const [selectedInvest, setSelectedInvest] = useState(null);
   const [activeCalcTab, setActiveCalcTab] = useState("sip");
   const [chatOpen, setChatOpen] = useState(false);
+
+  // Hanging Bookmark Hero Card Drag & Swing Physics
+  const [bookmarkPressed, setBookmarkPressed] = useState(false);
+  const [bookmarkDrag, setBookmarkDrag] = useState({ x: 0, y: 0, rot: 1.3 });
+  const bookmarkStartRef = useRef({ x: 0, y: 0 });
+  const bookmarkMovedRef = useRef(false);
+
+  useEffect(() => {
+    if (!bookmarkPressed) return;
+    const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+    const handleMove = (e) => {
+      const dx = e.clientX - bookmarkStartRef.current.x;
+      const dy = e.clientY - bookmarkStartRef.current.y;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+        bookmarkMovedRef.current = true;
+      }
+      if (bookmarkMovedRef.current) {
+        setBookmarkDrag({
+          x: clamp(dx * 0.45, -75, 75),
+          y: clamp(dy * 0.35, -35, 65),
+          rot: clamp(1.3 + dx * 0.16, -18, 18)
+        });
+      }
+    };
+
+    const handleUp = () => {
+      setBookmarkPressed(false);
+      setBookmarkDrag({ x: 0, y: 0, rot: 1.3 });
+      setTimeout(() => {
+        bookmarkMovedRef.current = false;
+      }, 60);
+    };
+
+    window.addEventListener("pointermove", handleMove);
+    window.addEventListener("pointerup", handleUp);
+    window.addEventListener("pointercancel", handleUp);
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("pointerup", handleUp);
+      window.removeEventListener("pointercancel", handleUp);
+    };
+  }, [bookmarkPressed]);
 
   // Backend Schemes State
   const [dbSchemes, setDbSchemes] = useState([]);
@@ -881,30 +924,53 @@ function App() {
 
             <div className="visual">
               <div className="circle"></div>
-              <div className="guide">
-                <small>{t.hero.guideReady}</small>
-                <h3>{t.hero.guidePrompt}</h3>
-                {[
-                  [Landmark, t.hero.guideGovt, "schemes"],
-                  [HeartPulse, t.hero.guideHealth, "health"],
-                  [WalletCards, t.hero.guideSaving, "invest"]
-                ].map(([Icon, title, targetId]) => (
-                  <button
-                    key={targetId}
-                    onClick={() =>
-                      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" })
+              <div className="bookmark-stage">
+                <div
+                  className={`guide bookmark-card ${bookmarkPressed ? "dragging" : ""}`}
+                  style={{
+                    transform: `translate3d(${bookmarkDrag.x}px, ${bookmarkDrag.y}px, 0) rotate(${bookmarkDrag.rot}deg)`
+                  }}
+                  onPointerDown={(e) => {
+                    if (e.button !== 0 && e.pointerType === "mouse") return;
+                    bookmarkStartRef.current = { x: e.clientX, y: e.clientY };
+                    bookmarkMovedRef.current = false;
+                    setBookmarkPressed(true);
+                  }}
+                  onClickCapture={(e) => {
+                    if (bookmarkMovedRef.current) {
+                      e.preventDefault();
+                      e.stopPropagation();
                     }
-                  >
-                    <Icon />
-                    {title}
+                  }}
+                >
+                  <div className="bookmark-hanger" aria-hidden="true">
+                    <span className="bookmark-ribbon" />
+                    <span className="bookmark-pin" />
+                  </div>
+                  <small>{t.hero.guideReady}</small>
+                  <h3>{t.hero.guidePrompt}</h3>
+                  {[
+                    [Landmark, t.hero.guideGovt, "schemes"],
+                    [HeartPulse, t.hero.guideHealth, "health"],
+                    [WalletCards, t.hero.guideSaving, "invest"]
+                  ].map(([Icon, title, targetId]) => (
+                    <button
+                      key={targetId}
+                      onClick={() =>
+                        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" })
+                      }
+                    >
+                      <Icon />
+                      {title}
+                      <ChevronRight />
+                    </button>
+                  ))}
+                  <button onClick={startFinder}>
+                    <Search />
+                    {t.hero.guideHelp}
                     <ChevronRight />
                   </button>
-                ))}
-                <button onClick={startFinder}>
-                  <Search />
-                  {t.hero.guideHelp}
-                  <ChevronRight />
-                </button>
+                </div>
               </div>
             </div>
           </section>
@@ -1156,12 +1222,17 @@ function App() {
             </div>
 
             <div className="grid">
-              {currentLessons.map(([question, answer]) => (
+              {currentLessons.map(([question, answer, keyTip]) => (
                 <article className="card lesson" key={question}>
                   <BookOpen />
                   <h3>{question}</h3>
-                  <p>{answer}</p>
-                  <button onClick={() => speak(`${question}. ${answer}`)}>
+                  <p className="lesson-answer">{answer}</p>
+                  {keyTip && (
+                    <div className="lesson-tip">
+                      <b>{t.learnSection.keyTipLabel}:</b> {keyTip}
+                    </div>
+                  )}
+                  <button onClick={() => speak(`${question}. ${answer}. ${keyTip || ""}`)}>
                     {t.learnSection.btnListen}
                   </button>
                 </article>
