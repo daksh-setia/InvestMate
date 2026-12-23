@@ -3,7 +3,17 @@
  * Connects original React frontend with the Express/MongoDB backend.
  */
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const rawEnvUrl = import.meta.env.VITE_API_URL;
+const isNonLocalBrowser =
+  typeof window !== 'undefined' &&
+  window.location.hostname !== 'localhost' &&
+  window.location.hostname !== '127.0.0.1';
+
+// Prevent localhost URLs from ever being used on live deployments (e.g. Render)
+const API_BASE_URL =
+  rawEnvUrl && !(isNonLocalBrowser && rawEnvUrl.includes('localhost'))
+    ? rawEnvUrl
+    : '/api';
 
 const TOKEN_KEY = 'investmate_token';
 const USER_KEY = 'investmate_user';

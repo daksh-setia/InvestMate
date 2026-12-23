@@ -35,6 +35,7 @@ import {
 } from "lucide-react";
 import "./styles.css";
 import ChatBox from "./components/ChatBox.jsx";
+import { InvestmentExtras, InvestmentDetailModal } from "./components/InvestmentGuide.jsx";
 import {
   translations,
   schemesData,
@@ -95,6 +96,8 @@ function App() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [toast, setToast] = useState("");
+  const [selectedInvest, setSelectedInvest] = useState(null);
+  const [activeCalcTab, setActiveCalcTab] = useState("sip");
 
   // Backend Schemes State
   const [dbSchemes, setDbSchemes] = useState([]);
@@ -851,19 +854,32 @@ function App() {
                     </div>
                     <h3>{s.t}</h3>
                     <p>{s.d}</p>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "12px" }}>
+                    <div className="card-footer-actions">
                       <button onClick={() => handleSelectScheme(s)}>
                         {t.schemesSection.btnUnderstand} <ArrowRight />
                       </button>
-                      {currentUser?.role === "admin" && s._id && (
-                        <button
-                          className="danger-btn"
-                          onClick={(e) => handleDeleteScheme(s._id, e)}
-                          title="Delete Scheme (Admin)"
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      )}
+                      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                        {s.officialPortalUrl && (
+                          <a
+                            href={s.officialPortalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="card-apply-link"
+                          >
+                            <span>{t.schemesSection.btnApply}</span>
+                            <ExternalLink size={12} />
+                          </a>
+                        )}
+                        {currentUser?.role === "admin" && s._id && (
+                          <button
+                            className="danger-btn"
+                            onClick={(e) => handleDeleteScheme(s._id, e)}
+                            title="Delete Scheme (Admin)"
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
@@ -955,12 +971,23 @@ function App() {
                   </span>
                   <h3>{name}</h3>
                   <p>{desc}</p>
-                  <button onClick={() => speak(`${name}. ${desc}`)}>
-                    {t.investSection.btnExplain}
-                  </button>
+                  <div className="card-footer-actions">
+                    <button onClick={() => setSelectedInvest(name)}>
+                      {t.investSection.btnBookGuide} <ArrowRight />
+                    </button>
+                    <button onClick={() => speak(`${name}. ${desc}`)}>
+                      {t.investSection.btnExplain}
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
+
+            <InvestmentExtras
+              lang={lang}
+              activeCalcTab={activeCalcTab}
+              setActiveCalcTab={setActiveCalcTab}
+            />
           </section>
 
           {/* Learn Section */}
@@ -1639,6 +1666,18 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Investment & Savings Detail Modal */}
+      <InvestmentDetailModal
+        itemName={selectedInvest}
+        lang={lang}
+        onClose={() => setSelectedInvest(null)}
+        onSpeak={speak}
+        onOpenCalc={(tab) => {
+          setActiveCalcTab(tab);
+          document.getElementById("invest-calculator")?.scrollIntoView({ behavior: "smooth" });
+        }}
+      />
 
       {/* Interactive Sahayak Chatbox */}
       <ChatBox

@@ -48,6 +48,7 @@ export const translations = {
       desc: "Search a topic or choose a category. Always verify current eligibility and application details on official government sources.",
       searchPlaceholder: "Search schemes by name or keywords...",
       btnUnderstand: "Understand this scheme",
+      btnApply: "Apply / Official Site",
       categories: {
         All: "All",
         Farmer: "Farmer",
@@ -89,7 +90,8 @@ export const translations = {
       title: "Start with understanding, not promises.",
       desc: "Different products have different risks, access and potential returns. There is no guaranteed high-return shortcut.",
       riskPrefix: "Risk: ",
-      btnExplain: "🔊 Explain aloud"
+      btnExplain: "🔊 Explain aloud",
+      btnBookGuide: "Book & Bank Details"
     },
     learnSection: {
       eyebrow: "LEARN",
@@ -275,6 +277,7 @@ export const translations = {
       desc: "कोई विषय खोजें या श्रेणी चुनें। आधिकारिक सरकारी स्रोतों पर हमेशा वर्तमान पात्रता और आवेदन विवरण की पुष्टि करें।",
       searchPlaceholder: "योजना का नाम या शब्द खोजें...",
       btnUnderstand: "यह योजना समझें",
+      btnApply: "आवेदन / आधिकारिक साइट",
       categories: {
         All: "सभी",
         Farmer: "किसान",
@@ -316,7 +319,8 @@ export const translations = {
       title: "वादों से नहीं, समझदारी से शुरुआत करें।",
       desc: "अलग-अलग उत्पादों में अलग जोखिम, निकासी की सुविधा और मुनाफ़ा होता है। कोई भी गारंटीड शॉर्टकट नहीं होता।",
       riskPrefix: "जोखिम: ",
-      btnExplain: "🔊 बोलकर समझाएं"
+      btnExplain: "🔊 बोलकर समझाएं",
+      btnBookGuide: "बुक करने की प्रक्रिया व बैंक"
     },
     learnSection: {
       eyebrow: "सीखें",
@@ -463,6 +467,7 @@ export const schemesData = {
       c: "Farmer",
       d: "Direct income support of ₹6,000 per year in 3 equal instalments for eligible landholding farmer families.",
       tone: "green",
+      officialPortalUrl: "https://pmkisan.gov.in/",
       info: [
         "Check current land eligibility before applying.",
         "Keep Aadhaar, land record (Khatauni) and active bank details ready.",
@@ -475,6 +480,7 @@ export const schemesData = {
       c: "Housing",
       d: "Explore government housing assistance programmes for pukka houses with basic amenities.",
       tone: "orange",
+      officialPortalUrl: "https://pmayg.nic.in/",
       info: [
         "Eligibility depends on SECC list / rural deprivation criteria.",
         "Direct benefit transfer (DBT) directly into beneficiary bank account.",
@@ -487,6 +493,7 @@ export const schemesData = {
       c: "Health",
       d: "Cashless secondary and tertiary healthcare cover up to ₹5 lakh per eligible family per year.",
       tone: "red",
+      officialPortalUrl: "https://beneficiary.nha.gov.in/",
       info: [
         "Check whether your family name appears in the PM-JAY beneficiary database.",
         "Card generation is completely FREE at government hospitals and CSCs.",
@@ -499,6 +506,7 @@ export const schemesData = {
       c: "Pension",
       d: "Guaranteed monthly pension of ₹1,000 to ₹5,000 after age 60 for unorganised sector workers.",
       tone: "purple",
+      officialPortalUrl: "https://www.npscra.nsdl.co.in/",
       info: [
         "Available to all Indian citizens aged 18 to 40 years with a savings bank account.",
         "Auto-debit facility from bank account ensures consistent contributions.",
@@ -511,6 +519,7 @@ export const schemesData = {
       c: "Education",
       d: "Single-window digital platform for Central and State government pre-matric and post-matric scholarships.",
       tone: "blue",
+      officialPortalUrl: "https://scholarships.gov.in/",
       info: [
         "Eligibility depends on family income, caste category, and academic merit.",
         "Aadhaar-seeded bank account is required for direct scholarship disbursal.",
@@ -523,6 +532,7 @@ export const schemesData = {
       c: "Employment",
       d: "Guaranteed 100 days of wage employment in a financial year to rural adult household members.",
       tone: "teal",
+      officialPortalUrl: "https://nrega.nic.in/",
       info: [
         "Demand-driven programme: apply to Gram Panchayat for Job Card.",
         "Wages directly credited to bank/post office account within 15 days.",
@@ -538,6 +548,7 @@ export const schemesData = {
       cLabel: "किसान",
       d: "पात्र किसान परिवारों के लिए प्रति वर्ष ₹6,000 की प्रत्यक्ष आर्थिक सहायता (₹2,000 की 3 किस्तें)।",
       tone: "green",
+      officialPortalUrl: "https://pmkisan.gov.in/",
       eligibilityCriteria: {
         eligiblePersons: "अपने नाम पर खेती योग्य भूमि रखने वाले सभी किसान परिवार।",
         workSector: "कृषि एवं खेती क्षेत्र",
@@ -557,6 +568,7 @@ export const schemesData = {
       cLabel: "आवास",
       d: "पात्र ग्रामीण और शहरी परिवारों के लिए पक्के मकान के निर्माण हेतु सीधी सरकारी वित्तीय सहायता।",
       tone: "orange",
+      officialPortalUrl: "https://pmayg.nic.in/",
       eligibilityCriteria: {
         eligiblePersons: "कच्चे मकान में रहने वाले या बेघर ग्रामीण/शहरी परिवार (SECC 2011 सूची आधारित)।",
         workSector: "सभी क्षेत्र (ग्रामीण व शहरी कम आय वाले परिवार)",
@@ -576,6 +588,7 @@ export const schemesData = {
       cLabel: "स्वास्थ्य",
       d: "प्रति पात्र परिवार को प्रति वर्ष ₹5 लाख तक का कैशलेस एवं मुफ़्त अस्पताल इलाज सुरक्षा।",
       tone: "red",
+      officialPortalUrl: "https://beneficiary.nha.gov.in/",
       eligibilityCriteria: {
         eligiblePersons: "SECC सूची के परिवार, ASHA/आंगनवाड़ी कार्यकर्ता एवं 70+ वर्ष के सभी वरिष्ठ नागरिक।",
         workSector: "ग्रामीण परिवार, असंगठित कामगार, ASHA/आंगनवाड़ी व 70+ वरिष्ठ नागरिक",
@@ -595,6 +608,7 @@ export const schemesData = {
       cLabel: "पेंशन",
       d: "असंगठित क्षेत्र के कामगारों के लिए 60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 की निश्चित मासिक पेंशन।",
       tone: "purple",
+      officialPortalUrl: "https://www.npscra.nsdl.co.in/",
       eligibilityCriteria: {
         eligiblePersons: "बचत बैंक खाता रखने वाले 18 से 40 वर्ष के भारतीय नागरिक।",
         workSector: "असंगठित क्षेत्र (मज़दूर, किसान, छोटे व्यापारी)",
@@ -614,6 +628,7 @@ export const schemesData = {
       cLabel: "शिक्षा",
       d: "छात्रों के लिए केंद्र व राज्य सरकारों की प्री-मैट्रिक और पोस्ट-मैट्रिक छात्रवृत्तियों का डिजिटल मंच।",
       tone: "blue",
+      officialPortalUrl: "https://scholarships.gov.in/",
       eligibilityCriteria: {
         eligiblePersons: "मान्यता प्राप्त स्कूल/कॉलेज में पढ़ने वाले पात्र छात्र-छात्राएं।",
         workSector: "छात्र / शिक्षा क्षेत्र",
@@ -633,6 +648,7 @@ export const schemesData = {
       cLabel: "रोज़गार",
       d: "ग्रामीण परिवारों के वयस्क सदस्यों को एक वित्तीय वर्ष में कम से कम 100 दिनों के अकुशल रोज़गार की कानूनी गारंटी।",
       tone: "teal",
+      officialPortalUrl: "https://nrega.nic.in/",
       eligibilityCriteria: {
         eligiblePersons: "ग्रामीण परिवार के वे वयस्क सदस्य जो अकुशल शारीरिक श्रम करने को तैयार हों।",
         workSector: "ग्रामीण अकुशल श्रम एवं ग्राम विकास कार्य",

@@ -16,25 +16,29 @@ const INTENT_TERMS = {
   eligibility: [
     'eligible', 'eligibility', 'criteria', 'qualify', 'qualification', 'income', 'salary',
     'earn', 'age', 'sector', 'occupation', 'work', 'who can', 'who is', 'taxpayer', 'bpl',
+    'kaun', 'patra', 'patrata', 'aay', 'kamai', 'umra', 'umar',
     'पात्र', 'पात्रता', 'योग्य', 'कौन', 'आय', 'कमाई', 'उम्र', 'आयु', 'पेशा', 'काम', 'क्षेत्र', 'बीपीएल'
   ],
   documents: [
     'document', 'documents', 'aadhaar', 'aadhar', 'pan', 'passbook', 'ration', 'certificate',
-    'paper', 'papers', 'checklist', 'kyc', 'दस्तावेज़', 'दस्तावेज', 'कागज', 'आधार', 'पासबुक', 'राशन', 'प्रमाण'
+    'paper', 'papers', 'checklist', 'kyc', 'dastavez', 'kagaz',
+    'दस्तावेज़', 'दस्तावेज', 'कागज', 'आधार', 'पासबुक', 'राशन', 'प्रमाण'
   ],
   finePrint: [
     'fee', 'fees', 'charge', 'charges', 'cost', 'hidden', 'lock-in', 'lock in', 'lockin',
     'penalty', 'penalties', 'exit', 'withdraw', 'withdrawal', 'fine print', 'fine-print',
+    'shulk', 'kharch', 'jurmana',
     'शुल्क', 'फीस', 'खर्च', 'लॉक-इन', 'लॉक', 'जुर्माना', 'निकासी', 'शर्तें'
   ],
   apply: [
     'apply', 'application', 'register', 'registration', 'enroll', 'enrol', 'form', 'portal',
-    'website', 'link', 'where', 'how to', 'helpline', 'csc', 'process',
+    'website', 'link', 'where', 'how to', 'helpline', 'csc', 'process', 'kaise', 'kahan',
     'आवेदन', 'कैसे', 'कहाँ', 'कहां', 'फॉर्म', 'पोर्टल', 'हेल्पलाइन', 'लिंक', 'प्रक्रिया'
   ],
   benefits: [
     'benefit', 'benefits', 'amount', 'money', 'how much', 'rupee', 'rupees', 'return', 'returns',
-    'interest', 'cover', 'coverage', 'sum assured', 'grant', 'लाभ', 'फायदा', 'राशि', 'कितना', 'कितने', 'पैसे', 'ब्याज', 'कवर'
+    'interest', 'cover', 'coverage', 'sum assured', 'grant', 'kitna', 'kitne', 'paisa', 'paise', 'fayda',
+    'लाभ', 'फायदा', 'राशि', 'कितना', 'कितने', 'पैसे', 'ब्याज', 'कवर'
   ]
 };
 
@@ -305,42 +309,68 @@ function getSchemeSuggestions(schemeName, intent, lang) {
 function getLiteracyReply(q, lang) {
   const topics = [
     {
-      terms: ['fd', 'fixed deposit', 'एफडी', 'फिक्स्ड डिपॉजिट'],
+      terms: ['bank', 'banks', 'interest rate', 'interest rates', 'sbi', 'hdfc', 'icici', 'pnb', 'axis', 'post office', 'konsa bank', 'byaj', 'बैंक', 'ब्याज दर'],
       en: {
         reply:
-          'Fixed Deposit (FD) Basics:\n• Risk: Low\n• How it works: You deposit a lump sum in a bank/post office for a fixed tenure at a predetermined interest rate.\n• Fine-print to check: Premature withdrawal before maturity usually carries a small interest penalty (0.5%–1%).',
-        suggestions: ['What is PPF?', 'What is an emergency fund?', 'Show all schemes']
+          'Bank FD & Savings Comparison (Indicative Rates — Verify on Bank Site):\n• Post Office Time Deposit: ~6.9%–7.5% p.a. (100% Sovereign Guarantee, available in villages)\n• State Bank of India (SBI): ~6.5%–7.1% p.a. (Senior Citizens +0.50% extra)\n• PNB / HDFC / ICICI / Axis Bank: ~6.6%–7.4% p.a. (Senior Citizens +0.50% extra)\n• Deposit Safety: Bank deposits up to ₹5 Lakh per bank are insured by RBI’s DICGC.\nScroll to the Savings & Investment section to use the live FD/SIP Calculator and bank links!',
+        suggestions: ['How to book FD?', 'How to start SIP?', 'SIP calculator']
       },
       hi: {
         reply:
-          'फिक्स्ड डिपॉजिट (FD) की जानकारी:\n• जोखिम: कम\n• कैसे काम करता है: आप एक निश्चित समय के लिए बैंक/डाकघर में तय ब्याज दर पर पैसा जमा करते हैं।\n• ध्यान देने योग्य शर्तें: समय से पहले पैसे निकालने पर बैंक आमतौर पर थोड़ा जुर्माना (0.5%–1%) काटते हैं।',
-        suggestions: ['PPF क्या है?', 'आपातकालीन फंड क्या है?', 'सभी योजनाएं देखें']
+          'बैंक FD व ब्याज दर तुलना (सांकेतिक दरें — लाइव दर बैंक पोर्टल पर जांचें):\n• डाकघर टाइम डिपॉजिट (Post Office TD): ~6.9%–7.5% वार्षिक (100% सरकारी सुरक्षा, गाँव-गाँव में उपलब्ध)\n• स्टेट बैंक ऑफ इंडिया (SBI): ~6.5%–7.1% वार्षिक (वरिष्ठ नागरिकों को +0.50% अतिरिक्त)\n• PNB / HDFC / ICICI / Axis बैंक: ~6.6%–7.4% वार्षिक (वरिष्ठ नागरिकों को +0.50% अतिरिक्त)\n• सुरक्षा: RBI के DICGC द्वारा प्रति बैंक ₹5 लाख तक जमा सुरक्षित।\nनीचे "बचत और निवेश" सेक्शन में FD/SIP कैलकुलेटर और बैंक लिंक देखें!',
+        suggestions: ['FD कैसे बुक करें?', 'SIP कैसे शुरू करें?', 'SIP कैलकुलेटर']
+      }
+    },
+    {
+      terms: ['calculator', 'sip calculator', 'fd calculator', 'calculate', 'कैलकुलेटर'],
+      en: {
+        reply:
+          'Interactive SIP & FD Calculator:\nScroll down to the "Savings & Investment" section on this page!\n• SIP Calculator: Adjust monthly investment (₹500–₹50,000), expected annual return %, and years to estimate total wealth.\n• FD Calculator: Enter deposit amount, bank interest rate, years, and toggle Senior Citizen (+0.50%) to see quarterly-compounded maturity value.',
+        suggestions: ['How to start SIP?', 'Bank FD interest rates', 'What is PPF?']
+      },
+      hi: {
+        reply:
+          'इंटरैक्टिव SIP और FD कैलकुलेटर:\nइस पेज पर नीचे "बचत और निवेश" सेक्शन में जाएं!\n• SIP कैलकुलेटर: मासिक निवेश (₹500–₹50,000), अनुमानित रिटर्न % और वर्ष चुनकर कुल अनुमानित राशि देखें।\n• FD कैलकुलेटर: जमा राशि, ब्याज दर, वर्ष और वरिष्ठ नागरिक (+0.50%) विकल्प के साथ मैच्योरिटी राशि देखें।',
+        suggestions: ['SIP कैसे शुरू करें?', 'बैंक ब्याज दरें', 'PPF क्या है?']
+      }
+    },
+    {
+      terms: ['fd', 'fixed deposit', 'book fd', 'एफडी', 'फिक्स्ड डिपॉजिट'],
+      en: {
+        reply:
+          'Fixed Deposit (FD) — How to Book & Details:\n• Risk: Low (DICGC insured up to ₹5 Lakh in scheduled banks; 100% Govt-backed in Post Office).\n• How to Book:\n1. Open NetBanking / Mobile App (SBI YONO, HDFC, ICICI iMobile, PNB One) or visit your branch/Post Office.\n2. Choose "Open Fixed Deposit", select tenure (7 days to 10 years) and payout/reinvestment option.\n3. Add nominee and confirm.\n• Check bank rates and test our FD Calculator in the Savings & Investment section!',
+        suggestions: ['Bank FD interest rates', 'FD calculator', 'What is PPF?']
+      },
+      hi: {
+        reply:
+          'फिक्स्ड डिपॉजिट (FD) — बुक करने की प्रक्रिया:\n• जोखिम: कम (बैंकों में ₹5 लाख तक DICGC बीमा; डाकघर में 100% सरकारी सुरक्षा)।\n• बुक कैसे करें:\n1. बैंक ऐप (SBI YONO, HDFC, ICICI, PNB One) खोलें या अपनी बैंक शाखा/डाकघर जाएं।\n2. "Open Fixed Deposit" चुनें, अवधि (7 दिन से 10 वर्ष) तय करें।\n3. नॉमिनी का नाम जोड़ें और पुष्टि करें।\n• "बचत और निवेश" सेक्शन में बैंक ब्याज दरें व FD कैलकुलेटर देखें!',
+        suggestions: ['बैंक ब्याज दरें', 'FD कैलकुलेटर', 'PPF क्या है?']
       }
     },
     {
       terms: ['ppf', 'public provident fund', 'पीपीएफ'],
       en: {
         reply:
-          'Public Provident Fund (PPF) Basics:\n• Risk: Very Low (Government-backed)\n• Tenure / Lock-in: 15 years (partial withdrawal allowed after 5–7 years under specific rules).\n• Returns & Tax: Interest rate is set quarterly by the Govt and enjoys tax exemption.',
+          'Public Provident Fund (PPF) Basics:\n• Risk: Very Low (100% Government-backed)\n• Tenure / Lock-in: 15 years (partial withdrawal allowed after 5–7 years under specific rules).\n• How to Open: Visit any India Post Office or SBI / HDFC / ICICI NetBanking -> Open PPF Account with ₹500 minimum.\n• Returns & Tax: ~7.1% p.a. Govt-fixed rate, completely tax-free (EEE).',
         suggestions: ['Sukanya Samriddhi Yojana', 'Fixed Deposit (FD)', 'Atal Pension Yojana']
       },
       hi: {
         reply:
-          'पब्लिक प्रोविडेंट फंड (PPF) की जानकारी:\n• जोखिम: बहुत कम (सरकार द्वारा समर्थित)\n• लॉक-इन अवधि: 15 वर्ष (विशेष नियमों के तहत 5–7 वर्ष बाद आंशिक निकासी संभव)।\n• लाभ: सरकार द्वारा तय ब्याज और टैक्स में छूट।',
-        suggestions: ['सुकन्या समृद्धि योजना', 'FD क्या है?', 'अटल पेंशन योजना']
+          'पब्लिक प्रोविडेंट फंड (PPF) की जानकारी:\n• जोखिम: बहुत कम (100% भारत सरकार द्वारा समर्थित)\n• लॉक-इन अवधि: 15 वर्ष (विशेष नियमों के तहत 5–7 वर्ष बाद आंशिक निकासी संभव)।\n• खाता कैसे खोलें: डाकघर या SBI / HDFC / ICICI नेटबैंकिंग से न्यूनतम ₹500 में खोल सकते हैं।\n• लाभ: ~7.1% वार्षिक सरकारी ब्याज व टैक्स में पूरी छूट (EEE)।',
+        suggestions: ['सुकन्या समृद्धि योजना', 'FD कैसे बुक करें?', 'अटल पेंशन योजना']
       }
     },
     {
       terms: ['sip', 'mutual fund', 'mutual funds', 'stock', 'stocks', 'share', 'एसआईपी', 'म्यूचुअल फंड', 'शेयर'],
       en: {
         reply:
-          'Mutual Funds / SIP & Stocks:\n• Mutual Funds / SIP: Moderate to High risk. You invest regularly in market-linked funds. Returns fluctuate and are NOT guaranteed.\n• Direct Stocks: High risk with potentially sharp price movements.\n• Always build an emergency fund before investing in market-linked products.',
-        suggestions: ['What is an emergency fund?', 'Fixed Deposit (FD)', 'Show all schemes']
+          'Mutual Funds / SIP — How to Start & Details:\n• Risk: Moderate to High (market-linked; returns are NOT guaranteed).\n• How to Start a SIP:\n1. Complete SEBI KYC (PAN + Aadhaar + Bank account).\n2. Use official bank AMCs (SBI Mutual Fund, HDFC MF, ICICI Pru MF) or official CAMS/KFintech portal (MFCentral.com).\n3. Choose a fund (Index/Balanced/Equity), set monthly amount (from ₹500), and enable bank e-Mandate.\n• Try our interactive SIP Calculator in the Savings & Investment section!',
+        suggestions: ['SIP calculator', 'What is an emergency fund?', 'Fixed Deposit (FD)']
       },
       hi: {
         reply:
-          'म्यूचुअल फंड / SIP और शेयर बाज़ार:\n• म्यूचुअल फंड / SIP: मध्यम से अधिक जोखिम। बाज़ार से जुड़े होने के कारण इसमें रिटर्न की कोई गारंटी नहीं होती।\n• शेयर बाज़ार: अधिक जोखिम और कीमतों में बड़ा उतार-चढ़ाव।\n• निवेश से पहले हमेशा आपातकालीन बचत तैयार रखें।',
-        suggestions: ['आपातकालीन फंड क्या है?', 'FD क्या है?', 'सभी योजनाएं देखें']
+          'म्यूचुअल फंड / SIP — शुरू करने की प्रक्रिया:\n• जोखिम: मध्यम से अधिक (बाज़ार पर आधारित; रिटर्न की गारंटी नहीं)।\n• SIP कैसे शुरू करें:\n1. SEBI KYC पूरा करें (PAN + आधार + बैंक खाता)।\n2. बैंक AMC पोर्टल (SBI MF, HDFC MF, ICICI Pru MF) या आधिकारिक MFCentral.com का उपयोग करें।\n3. फंड चुनकर मासिक राशि (₹500 से) और ऑटो-डेबिट (e-Mandate) सेट करें।\n• "बचत और निवेश" सेक्शन में SIP कैलकुलेटर इस्तेमाल करें!',
+        suggestions: ['SIP कैलकुलेटर', 'आपातकालीन फंड क्या है?', 'FD कैसे बुक करें?']
       }
     },
     {
