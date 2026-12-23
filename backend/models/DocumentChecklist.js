@@ -36,6 +36,10 @@ const documentItemSchema = new mongoose.Schema(
     digitalFormatAccepted: {
       type: Boolean,
       default: true
+    },
+    hi: {
+      type: mongoose.Schema.Types.Mixed,
+      default: null
     }
   },
   { _id: false }

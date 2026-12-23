@@ -123,7 +123,23 @@ export const translations = {
     },
     modal: {
       whatToUnderstand: "What to understand",
+      detailedOverview: "Detailed Explanation",
       listenBtn: "Listen",
+      eligibilityTitle: "Who Can Apply & Eligibility",
+      whoCanApply: "Who is Eligible",
+      workSector: "Work Sector / Occupation",
+      incomeLimit: "Income Limit",
+      ageCriteria: "Age Requirement",
+      genderResidence: "Gender & Residency",
+      eligibilityRules: "Key Eligibility Rules",
+      howToApplyTitle: "How & Where to Apply",
+      whereToApply: "Where to Apply",
+      helpline: "Official Helpline",
+      processingFee: "Application Fee",
+      verifiedBadge: "✓ Verified",
+      officialBadge: "✓ Official Government Scheme",
+      mandatoryBadge: "Mandatory",
+      optionalBadge: "Optional",
       finePrintTitle: "Fine-Print Transparency",
       lockIn: "Lock-in Period",
       exitPenalties: "Exit Penalties",
@@ -334,7 +350,23 @@ export const translations = {
     },
     modal: {
       whatToUnderstand: "ज़रूरी बातें",
+      detailedOverview: "विस्तृत विवरण",
       listenBtn: "बोलकर सुनें",
+      eligibilityTitle: "पात्रता एवं कौन आवेदन कर सकता है",
+      whoCanApply: "कौन पात्र है",
+      workSector: "कार्य क्षेत्र / व्यवसाय",
+      incomeLimit: "आय सीमा (Income Limit)",
+      ageCriteria: "आयु सीमा",
+      genderResidence: "लिंग एवं निवास",
+      eligibilityRules: "मुख्य पात्रता नियम",
+      howToApplyTitle: "आवेदन कैसे और कहाँ करें",
+      whereToApply: "कहाँ आवेदन करें",
+      helpline: "आधिकारिक हेल्पलाइन",
+      processingFee: "आवेदन शुल्क",
+      verifiedBadge: "✓ सत्यापित",
+      officialBadge: "✓ आधिकारिक सरकारी योजना",
+      mandatoryBadge: "अनिवार्य",
+      optionalBadge: "वैकल्पिक",
       finePrintTitle: "बारीक शर्तें और पारदर्शिता (Fine-Print)",
       lockIn: "लॉक-इन अवधि",
       exitPenalties: "समय से पूर्व निकासी जुर्माना",
@@ -503,8 +535,15 @@ export const schemesData = {
       id: "kisan",
       t: "पीएम-किसान (PM-KISAN)",
       c: "Farmer",
+      cLabel: "किसान",
       d: "पात्र किसान परिवारों के लिए प्रति वर्ष ₹6,000 की प्रत्यक्ष आर्थिक सहायता (₹2,000 की 3 किस्तें)।",
       tone: "green",
+      eligibilityCriteria: {
+        eligiblePersons: "अपने नाम पर खेती योग्य भूमि रखने वाले सभी किसान परिवार।",
+        workSector: "कृषि एवं खेती क्षेत्र",
+        incomeLimit: "आयकर दाता और संस्थागत भूमिधारक पात्र नहीं हैं।",
+        ageRange: "न्यूनतम 18 वर्ष"
+      },
       info: [
         "आवेदन करने से पहले भू-अभिलेख और पात्रता की जांच करें।",
         "आधार कार्ड, खतौनी (ज़मीन दस्तावेज़) और सक्रिय बैंक खाता तैयार रखें।",
@@ -515,8 +554,15 @@ export const schemesData = {
       id: "pmay",
       t: "पीएम आवास योजना (PMAY)",
       c: "Housing",
+      cLabel: "आवास",
       d: "पात्र ग्रामीण और शहरी परिवारों के लिए पक्के मकान के निर्माण हेतु सीधी सरकारी वित्तीय सहायता।",
       tone: "orange",
+      eligibilityCriteria: {
+        eligiblePersons: "कच्चे मकान में रहने वाले या बेघर ग्रामीण/शहरी परिवार (SECC 2011 सूची आधारित)।",
+        workSector: "सभी क्षेत्र (ग्रामीण व शहरी कम आय वाले परिवार)",
+        incomeLimit: "EWS/LIG के लिए वार्षिक आय ₹3 लाख से ₹6 लाख तक।",
+        ageRange: "18 वर्ष या अधिक"
+      },
       info: [
         "पात्रता एसईसीसी (SECC) सूची व आवासहीनता के नियमों पर आधारित है।",
         "सहायता राशि सीधे लाभार्थी के बैंक खाते में किस्तों में भेजी जाती है।",
@@ -527,8 +573,15 @@ export const schemesData = {
       id: "ayushman",
       t: "आयुष्मान भारत (PM-JAY)",
       c: "Health",
+      cLabel: "स्वास्थ्य",
       d: "प्रति पात्र परिवार को प्रति वर्ष ₹5 लाख तक का कैशलेस एवं मुफ़्त अस्पताल इलाज सुरक्षा।",
       tone: "red",
+      eligibilityCriteria: {
+        eligiblePersons: "SECC सूची के परिवार, ASHA/आंगनवाड़ी कार्यकर्ता एवं 70+ वर्ष के सभी वरिष्ठ नागरिक।",
+        workSector: "ग्रामीण परिवार, असंगठित कामगार, ASHA/आंगनवाड़ी व 70+ वरिष्ठ नागरिक",
+        incomeLimit: "SECC मानदंड आधारित; 70+ वरिष्ठ नागरिकों के लिए कोई आय सीमा नहीं।",
+        ageRange: "सभी आयु वर्ग"
+      },
       info: [
         "जांचें कि क्या आपके परिवार का नाम PM-JAY लाभार्थी सूची में है।",
         "सरकारी अस्पतालों और सीएससी (CSC) पर आयुष्मान कार्ड बनवाना पूरी तरह मुफ़्त है।",
@@ -539,8 +592,15 @@ export const schemesData = {
       id: "pension",
       t: "अटल पेंशन योजना (APY)",
       c: "Pension",
+      cLabel: "पेंशन",
       d: "असंगठित क्षेत्र के कामगारों के लिए 60 वर्ष की आयु के बाद ₹1,000 से ₹5,000 की निश्चित मासिक पेंशन।",
       tone: "purple",
+      eligibilityCriteria: {
+        eligiblePersons: "बचत बैंक खाता रखने वाले 18 से 40 वर्ष के भारतीय नागरिक।",
+        workSector: "असंगठित क्षेत्र (मज़दूर, किसान, छोटे व्यापारी)",
+        incomeLimit: "आयकर दाता (Income Tax Payers) पात्र नहीं हैं।",
+        ageRange: "18 से 40 वर्ष"
+      },
       info: [
         "18 से 40 वर्ष की आयु का कोई भी भारतीय नागरिक बचत बैंक खाते के साथ जुड़ सकता है।",
         "अंशदान की राशि बैंक खाते से अपने आप (ऑटो-डेबिट) कटती है।",
@@ -551,8 +611,15 @@ export const schemesData = {
       id: "education",
       t: "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP)",
       c: "Education",
+      cLabel: "शिक्षा",
       d: "छात्रों के लिए केंद्र व राज्य सरकारों की प्री-मैट्रिक और पोस्ट-मैट्रिक छात्रवृत्तियों का डिजिटल मंच।",
       tone: "blue",
+      eligibilityCriteria: {
+        eligiblePersons: "मान्यता प्राप्त स्कूल/कॉलेज में पढ़ने वाले पात्र छात्र-छात्राएं।",
+        workSector: "छात्र / शिक्षा क्षेत्र",
+        incomeLimit: "योजना अनुसार पारिवारिक वार्षिक आय ₹1 लाख से ₹2.5 लाख तक।",
+        ageRange: "कक्षा 1 से उच्च शिक्षा तक"
+      },
       info: [
         "पात्रता पारिवारिक वार्षिक आय, श्रेणी और शैक्षणिक अंकों पर निर्भर करती है।",
         "छात्रवृत्ति की राशि सीधे आधार से जुड़े बैंक खाते में अंतरित होती है।",
@@ -563,8 +630,15 @@ export const schemesData = {
       id: "employment",
       t: "मनरेगा (MGNREGA)",
       c: "Employment",
+      cLabel: "रोज़गार",
       d: "ग्रामीण परिवारों के वयस्क सदस्यों को एक वित्तीय वर्ष में कम से कम 100 दिनों के अकुशल रोज़गार की कानूनी गारंटी।",
       tone: "teal",
+      eligibilityCriteria: {
+        eligiblePersons: "ग्रामीण परिवार के वे वयस्क सदस्य जो अकुशल शारीरिक श्रम करने को तैयार हों।",
+        workSector: "ग्रामीण अकुशल श्रम एवं ग्राम विकास कार्य",
+        incomeLimit: "कोई आय सीमा नहीं — हर ग्रामीण परिवार जॉब कार्ड के लिए पात्र है।",
+        ageRange: "न्यूनतम 18 वर्ष"
+      },
       info: [
         "मांग आधारित योजना: अपनी ग्राम पंचायत में निःशुल्क जॉब कार्ड के लिए आवेदन करें।",
         "मज़दूरी 15 दिनों के भीतर सीधे बैंक या डाकघर खाते में भेजी जाती है।",

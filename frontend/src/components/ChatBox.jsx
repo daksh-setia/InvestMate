@@ -27,6 +27,7 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [messages, setMessages] = useState([]);
+  const [contextSchemeId, setContextSchemeId] = useState("");
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -66,23 +67,25 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
 
   function buildLocalFallbackReply(queryText) {
     const q = queryText.toLowerCase();
-    const matched = displaySchemes.filter((s) =>
-      `${s.t} ${s.c} ${s.d}`.toLowerCase().includes(q)
-    );
+    const matched = displaySchemes.filter((s) => {
+      const hiText = s.translations?.hi ? `${s.translations.hi.name} ${s.translations.hi.shortDescription}` : "";
+      return `${s.t} ${s.c} ${s.d} ${hiText}`.toLowerCase().includes(q);
+    });
 
     if (matched.length > 0) {
       const top = matched.slice(0, 2);
       return {
-        reply: top.map((s) => `${s.t} (${s.c}): ${s.d}`).join("\n\n"),
-        matchedSchemes: top.map((s) => ({
-          _id: s._id || s.id,
-          name: s.t,
-          categoryName: s.c,
-          shortDescription: s.d,
-          benefits: s.info || [],
-          finePrint: s.finePrint || {},
-          officialPortalUrl: s.officialPortalUrl
-        })),
+        reply: top
+          .map((s) => {
+            const loc = lang === "hi" && s.translations?.hi ? s.translations.hi : null;
+            const title = loc?.name || s.t;
+            const desc = loc?.shortDescription || s.d;
+            const ec = loc?.eligibilityCriteria || s.eligibilityCriteria || {};
+            const income = ec.incomeLimit ? `\n• ${ec.incomeLimit}` : "";
+            return `${title}: ${desc}${income}`;
+          })
+          .join("\n\n"),
+        matchedSchemes: top.map((s) => s.raw || s),
         suggestions: chatT.quickQuestions
       };
     }
@@ -90,8 +93,8 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
     return {
       reply:
         lang === "hi"
-          ? "आप सरकारी योजनाओं, दस्तावेज़ चेकलिस्ट, या सुरक्षित बचत (FD/PPF) के बारे में पूछ सकते हैं।"
-          : "You can ask about government schemes, document checklists, fine-print fees, or safe savings (FD/PPF).",
+          ? "आप किसी भी योजना की पात्रता, आय सीमा, कार्य क्षेत्र, दस्तावेज़ या सुरक्षित बचत (FD/PPF) के बारे में पूछ सकते हैं।"
+          : "You can ask about scheme eligibility, income limits, work sectors, required documents, or safe savings (FD/PPF).",
       matchedSchemes: [],
       suggestions: chatT.quickQuestions
     };
@@ -112,9 +115,12 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
     setSending(true);
 
     try {
-      const res = await api.chat.send(text, lang);
+      const res = await api.chat.send(text, lang, contextSchemeId);
       const data = res?.data;
       if (data?.reply) {
+        if (typeof data.contextSchemeId === "string") {
+          setContextSchemeId(data.contextSchemeId);
+        }
         setMessages((prev) => [
           ...prev,
           {
@@ -146,6 +152,7 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
   }
 
   function handleReset() {
+    setContextSchemeId("");
     setMessages([
       {
         id: "welcome",
@@ -157,9 +164,16 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
     ]);
   }
 
+  function getSchemeButtonLabel(schemeMeta) {
+    if (lang === "hi" && schemeMeta.translations?.hi?.name) {
+      return schemeMeta.translations.hi.name;
+    }
+    return schemeMeta.name || schemeMeta.t;
+  }
+
   function handleOpenSchemeFromChat(schemeMeta) {
     const existing = displaySchemes.find(
-      (s) => s._id === schemeMeta._id || s.t === schemeMeta.name
+      (s) => s._id === schemeMeta._id || s.raw?.name === schemeMeta.name || s.t === schemeMeta.name
     );
 
     if (existing) {
@@ -176,8 +190,12 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
       d: schemeMeta.shortDescription,
       tone: categoryToneMap[schemeMeta.categoryName] || "green",
       info: schemeMeta.benefits || [],
+      eligibilityCriteria: schemeMeta.eligibilityCriteria || {},
+      applicationProcedure: schemeMeta.applicationProcedure || {},
       finePrint: schemeMeta.finePrint || {},
       officialPortalUrl: schemeMeta.officialPortalUrl,
+      translations: schemeMeta.translations || {},
+      raw: schemeMeta,
       isVerified: true
     });
   }
@@ -238,12 +256,12 @@ export default function ChatBox({ lang, t, onSpeak, onSelectScheme, displaySchem
                     <div className="chat-scheme-links">
                       {msg.matchedSchemes.map((s) => (
                         <button
-                          key={s._id || s.name}
+                          key={s._id || s.name || s.t}
                           type="button"
                           className="chat-scheme-btn"
                           onClick={() => handleOpenSchemeFromChat(s)}
                         >
-                          <span>{s.name}</span>
+                          <span>{getSchemeButtonLabel(s)}</span>
                           <ArrowRight size={13} />
                         </button>
                       ))}

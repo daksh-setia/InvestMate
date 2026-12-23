@@ -87,8 +87,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 18,
       maxAge: null,
+      eligiblePersons: 'Landholding farmer families cultivating agricultural land in their own name.',
+      workSector: 'Agriculture & Farming Sector (Small, Marginal & Landholding Farmers)',
       targetOccupations: ['Small Farmer', 'Marginal Farmer', 'Landholding Cultivator'],
-      incomeLimit: 'Institutional landholders and income-tax payers are excluded',
+      incomeLimit: 'No upper ceiling, but income-tax payers & institutional landholders are excluded',
       gender: 'All',
       residence: 'Resident Indian Citizen',
       rules: [
@@ -149,8 +151,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: null,
       maxAge: null,
+      eligiblePersons: 'Economically vulnerable rural/urban families (SECC 2011), ASHA/Anganwadi workers, and ALL senior citizens aged 70+.',
+      workSector: 'Rural Households, Unorganized Workers, ASHA/Anganwadi Workers & Senior Citizens (70+)',
       targetOccupations: ['Rural Families', 'ASHA Workers', 'Anganwadi Workers', 'Unorganized Workers', 'Senior Citizens 70+'],
-      incomeLimit: 'Identified via SECC 2011 rural deprivation criteria; All citizens 70+ eligible regardless of income',
+      incomeLimit: 'SECC 2011 deprivation criteria; No income limit for senior citizens aged 70+',
       gender: 'All',
       residence: 'Resident of India',
       rules: [
@@ -210,8 +214,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 18,
       maxAge: 40,
+      eligiblePersons: 'Indian citizens aged 18–40 years with a savings bank account who are not income-tax payers.',
+      workSector: 'Unorganized Sector (Daily Wage Earners, Farmers, Domestic Help, Small Traders, Self-Employed)',
       targetOccupations: ['Unorganized Workers', 'Farmers', 'Daily Wage Earners', 'Domestic Workers', 'Small Business Owners'],
-      incomeLimit: 'From Oct 1, 2022, income-tax payers are not eligible to join',
+      incomeLimit: 'No minimum income limit; Income-tax payers cannot join (since Oct 1, 2022)',
       gender: 'All',
       residence: 'Indian Citizen',
       rules: [
@@ -270,8 +276,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 18,
       maxAge: 70,
+      eligiblePersons: 'Any Indian citizen aged 18–70 years holding a savings bank or Post Office account.',
+      workSector: 'All Sectors (Open to Farmers, Laborers, Drivers, Homemakers & Rural/Urban Citizens)',
       targetOccupations: ['All Citizens', 'Rural Families', 'Laborers', 'Drivers', 'Farmers'],
-      incomeLimit: 'No income criteria',
+      incomeLimit: 'No income limit — open to all income groups',
       gender: 'All',
       residence: 'Indian Citizen with Bank / Post Office Account',
       rules: [
@@ -327,8 +335,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 18,
       maxAge: 50,
+      eligiblePersons: 'Indian citizens aged 18–50 years with a bank account wanting affordable life protection for family.',
+      workSector: 'All Sectors (Breadwinners, Informal Workers, Farmers, Small Business Owners)',
       targetOccupations: ['All citizens', 'Rural breadwinners', 'Informal workers', 'Farmers'],
-      incomeLimit: 'No income criteria',
+      incomeLimit: 'No income limit — open to all income groups',
       gender: 'All',
       residence: 'Indian Citizen',
       rules: [
@@ -383,8 +393,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 0,
       maxAge: 10,
+      eligiblePersons: 'Resident Indian girl child aged 0 to 10 years (account opened by parents or legal guardian).',
+      workSector: 'All Sectors (Any Parent/Guardian of a Girl Child — Farmers, Salaried, Self-Employed)',
       targetOccupations: ['Parents / Legal Guardians of Girl Child'],
-      incomeLimit: 'No income criteria',
+      incomeLimit: 'No income limit (Deposit ₹250 to ₹1.5 Lakh per financial year)',
       gender: 'Female',
       residence: 'Resident Indian Girl Child',
       rules: [
@@ -442,8 +454,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 18,
       maxAge: 40,
+      eligiblePersons: 'Unorganized sector workers & ASHA/Anganwadi workers aged 18–40 years earning up to ₹15,000/month.',
+      workSector: 'Unorganized Sector (ASHA, Anganwadi, Farm Labor, Construction, Domestic & Street Vendors)',
       targetOccupations: ['ASHA Worker', 'Anganwadi Worker', 'Agricultural Laborer', 'Construction Worker', 'Domestic Worker', 'Street Vendor'],
-      incomeLimit: 'Monthly income must be ₹15,000 or less',
+      incomeLimit: 'Monthly income must be ₹15,000 or less (not an EPFO/ESIC/NPS member or taxpayer)',
       gender: 'All',
       residence: 'Indian Citizen',
       rules: [
@@ -501,8 +515,10 @@ const schemesData = [
     eligibilityCriteria: {
       minAge: 60,
       maxAge: null,
+      eligiblePersons: 'Destitute senior citizens aged 60+ years belonging to Below Poverty Line (BPL) families.',
+      workSector: 'No employment required — Retired / Elderly Citizens from Rural & Urban BPL Households',
       targetOccupations: ['Elderly Citizens', 'Destitute Senior Citizens', 'Rural BPL Households'],
-      incomeLimit: 'Must belong to Below Poverty Line (BPL) household',
+      incomeLimit: 'Must belong to Below Poverty Line (BPL) household category',
       gender: 'All',
       residence: 'Indian Citizen',
       rules: [

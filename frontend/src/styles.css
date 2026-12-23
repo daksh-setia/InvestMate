@@ -11,6 +11,15 @@
 .fineprint-item { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .fineprint-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
 .fineprint-val { font-size: 13px; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.eligibility-box { background: #f3f8f2; border: 1px solid #cce0ca; border-radius: 10px; padding: 18px; margin: 18px 0; }
+.eligibility-title { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--green); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.eligibility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.eligibility-item { background: #fff; border: 1px solid #dbead9; border-radius: 8px; padding: 10px 12px; }
+.eligibility-rules { margin: 12px 0 0 0 !important; padding: 10px 12px !important; background: #fff; border: 1px solid #dbead9; border-radius: 8px; }
+.apply-box { background: #f9f7f0; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 16px; }
+@media (max-width: 600px) {
+  .eligibility-grid { grid-template-columns: 1fr; }
+}
 .warning-banner { background: #fef7ea; border: 1px solid #ebd9b0; border-radius: 8px; padding: 12px; margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; color: #825a17; font-size: 12px; line-height: 1.5; }
 .checklist-section { margin-top: 20px; }
 .checklist-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 8px; cursor: pointer; transition: all 0.15s ease; text-align: left; width: 100%; }

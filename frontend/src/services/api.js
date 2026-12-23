@@ -157,10 +157,10 @@ export const api = {
 
   // Educational Assistant Chat
   chat: {
-    send: (message, lang = 'en') =>
+    send: (message, lang = 'en', contextSchemeId = '') =>
       request('/chat', {
         method: 'POST',
-        body: JSON.stringify({ message, lang })
+        body: JSON.stringify({ message, lang, contextSchemeId })
       })
   }
 };

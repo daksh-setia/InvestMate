@@ -253,4 +253,46 @@ describe('INVESTMATE API Suite (Automated Backend Tests)', () => {
     assert.equal(res.body.success, false);
   });
 
+  test('20. POST /api/chat should give distinct answers for eligibility vs documents vs FD and avoid substring false matches', async () => {
+    const eligRes = await request(app)
+      .post('/api/chat')
+      .send({ message: 'which eligibility and income limit for PM-KISAN', lang: 'en' });
+    const docsRes = await request(app)
+      .post('/api/chat')
+      .send({ message: 'which documents are needed for PM-KISAN', lang: 'en' });
+    const fdRes = await request(app)
+      .post('/api/chat')
+      .send({ message: 'What is FD?', lang: 'en' });
+    const followUpRes = await request(app)
+      .post('/api/chat')
+      .send({ message: 'how to apply?', lang: 'en', contextSchemeId: eligRes.body.data.contextSchemeId });
+
+    assert.equal(eligRes.status, 200);
+    assert.match(eligRes.body.data.reply, /Eligibility Criteria/i);
+    assert.match(eligRes.body.data.reply, /Income Limit/i);
+    assert.match(docsRes.body.data.reply, /Required Documents/i);
+    assert.notEqual(eligRes.body.data.reply, docsRes.body.data.reply);
+    assert.match(fdRes.body.data.reply, /Fixed Deposit/i);
+    assert.match(followUpRes.body.data.reply, /How to Apply/i);
+  });
+
+  test('21. Schemes & Documents should include complete Hindi translations and sector/income eligibility fields', async () => {
+    const res = await request(app).get('/api/schemes');
+    assert.equal(res.status, 200);
+    const schemes = res.body.data;
+    assert.ok(schemes.length >= 8);
+    for (const s of schemes) {
+      assert.ok(s.eligibilityCriteria?.workSector, `${s.name} missing workSector`);
+      assert.ok(s.eligibilityCriteria?.incomeLimit, `${s.name} missing incomeLimit`);
+      assert.ok(s.eligibilityCriteria?.eligiblePersons, `${s.name} missing eligiblePersons`);
+      assert.ok(s.translations?.hi?.name, `${s.name} missing Hindi name`);
+      assert.ok(s.translations?.hi?.shortDescription, `${s.name} missing Hindi shortDescription`);
+      assert.ok(s.translations?.hi?.eligibilityCriteria?.incomeLimit, `${s.name} missing Hindi incomeLimit`);
+    }
+
+    const docRes = await request(app).get(`/api/documents/${schemes[0]._id}`);
+    assert.equal(docRes.status, 200);
+    assert.ok(docRes.body.data.documents[0].hi?.name, 'Document checklist item missing Hindi translation');
+  });
+
 });

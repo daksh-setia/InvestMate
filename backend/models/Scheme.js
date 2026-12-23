@@ -61,6 +61,14 @@ const eligibilitySchema = new mongoose.Schema(
       type: Number,
       default: null
     },
+    eligiblePersons: {
+      type: String,
+      default: ''
+    },
+    workSector: {
+      type: String,
+      default: ''
+    },
     targetOccupations: {
       type: [String],
       default: []
@@ -195,6 +203,10 @@ const schemeSchema = new mongoose.Schema(
     views: {
       type: Number,
       default: 0
+    },
+    translations: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {}
     }
   },
   {

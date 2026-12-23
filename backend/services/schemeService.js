@@ -31,11 +31,14 @@ class SchemeService {
       }
 
       if (category) {
+        const catLower = category.toLowerCase();
+        const catAliases = catLower === 'farmer' ? ['farmer', 'agriculture'] : [catLower];
         filtered = filtered.filter(
           (s) =>
             s.category?.toString() === category ||
-            s.categoryName?.toLowerCase() === category.toLowerCase() ||
-            s.categorySlug?.toLowerCase() === category.toLowerCase()
+            catAliases.includes(s.categoryName?.toLowerCase()) ||
+            catAliases.includes(s.categorySlug?.toLowerCase()) ||
+            (s.tags && s.tags.some((t) => catAliases.includes(t.toLowerCase())))
         );
       }
 
@@ -46,7 +49,9 @@ class SchemeService {
             s.name.toLowerCase().includes(sLower) ||
             s.shortDescription.toLowerCase().includes(sLower) ||
             s.detailedExplanation.toLowerCase().includes(sLower) ||
-            (s.tags && s.tags.some((t) => t.toLowerCase().includes(sLower)))
+            (s.tags && s.tags.some((t) => t.toLowerCase().includes(sLower))) ||
+            (s.translations?.hi?.name && s.translations.hi.name.toLowerCase().includes(sLower)) ||
+            (s.translations?.hi?.shortDescription && s.translations.hi.shortDescription.toLowerCase().includes(sLower))
         );
       }
 
@@ -68,7 +73,8 @@ class SchemeService {
             finePrint: {
               isVerified: s.finePrint?.isVerified,
               lockInPeriod: s.finePrint?.lockInPeriod
-            }
+            },
+            translations: s.translations || {}
           };
         }
         return {
@@ -78,12 +84,16 @@ class SchemeService {
           category: s.category,
           categoryName: s.categoryName,
           shortDescription: s.shortDescription,
+          detailedExplanation: s.detailedExplanation,
           eligibilityCriteria: s.eligibilityCriteria,
           benefits: s.benefits,
+          requiredDocuments: s.requiredDocuments,
+          applicationProcedure: s.applicationProcedure,
           status: s.status,
           lastVerifiedDate: s.lastVerifiedDate,
           finePrint: s.finePrint,
           officialPortalUrl: s.officialPortalUrl,
+          translations: s.translations || {},
           views: s.views || 0
         };
       });
@@ -111,8 +121,9 @@ class SchemeService {
       if (category.match(/^[0-9a-fA-F]{24}$/)) {
         filter.category = category;
       } else {
+        const catLookup = category.toLowerCase() === 'farmer' ? 'agriculture' : category.toLowerCase();
         const cat = await Category.findOne({
-          $or: [{ slug: category.toLowerCase() }, { name: new RegExp(`^${category}$`, 'i') }]
+          $or: [{ slug: catLookup }, { name: new RegExp(`^${catLookup}$`, 'i') }]
         }).lean();
         if (cat) {
           filter.category = cat._id;
@@ -126,9 +137,9 @@ class SchemeService {
 
     let projection = '';
     if (lite === 'true') {
-      projection = 'name slug category categoryName shortDescription status benefits lastVerifiedDate finePrint.isVerified finePrint.lockInPeriod';
+      projection = 'name slug category categoryName shortDescription status benefits lastVerifiedDate finePrint.isVerified finePrint.lockInPeriod translations';
     } else {
-      projection = 'name slug category categoryName shortDescription eligibilityCriteria benefits status lastVerifiedDate finePrint officialPortalUrl views';
+      projection = 'name slug category categoryName shortDescription detailedExplanation eligibilityCriteria benefits requiredDocuments applicationProcedure status lastVerifiedDate finePrint officialPortalUrl translations views';
     }
 
     const [schemes, total] = await Promise.all([

@@ -6,6 +6,7 @@ const Category = require('../models/Category');
 const Scheme = require('../models/Scheme');
 const DocumentChecklist = require('../models/DocumentChecklist');
 const { categoriesData, usersData, schemesData } = require('./seedData');
+const { schemeTranslationsHi } = require('./schemeTranslationsHi');
 
 // Comprehensive document preparation instructions template
 const getDetailedDocumentItems = (schemeName, requiredDocs = []) => {
@@ -131,16 +132,31 @@ const seedDatabase = async () => {
         continue;
       }
 
+      const slug = schemeItem.name
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      const hiData = schemeTranslationsHi[slug] || null;
+
       const schemePayload = {
         ...schemeItem,
         category: category._id,
-        categoryName: category.name
+        categoryName: category.name,
+        translations: hiData ? { hi: hiData } : {}
       };
 
       const createdScheme = await Scheme.create(schemePayload);
 
       // Create Document Checklist for this scheme
-      const docItems = getDetailedDocumentItems(createdScheme.name, createdScheme.requiredDocuments);
+      const hiDocs = hiData?.documents || [];
+      const docItems = getDetailedDocumentItems(createdScheme.name, createdScheme.requiredDocuments).map(
+        (doc, idx) => ({
+          ...doc,
+          hi: hiDocs[idx] || null
+        })
+      );
       await DocumentChecklist.create({
         schemeId: createdScheme._id,
         schemeName: createdScheme.name,

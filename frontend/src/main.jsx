@@ -201,24 +201,48 @@ function App() {
 
   const categoryKeys = ["All", "Farmer", "Health", "Housing", "Pension", "Education", "Employment"];
 
-  // Merge backend MongoDB schemes with the original curated frontend schemes
+  // Merge backend MongoDB schemes with the original curated frontend schemes, localized by current `lang`
   const displaySchemes = React.useMemo(() => {
     if (dbSchemes.length > 0) {
-      return dbSchemes.map((s) => ({
-        _id: s._id,
-        id: s.slug || s._id,
-        t: s.name,
-        c: s.categoryName || "General",
-        cLabel: s.categoryName,
-        d: s.shortDescription,
-        tone: categoryToneMap[s.categoryName] || "green",
-        info: s.benefits && s.benefits.length > 0 ? s.benefits : (s.eligibilityCriteria?.rules || []),
-        finePrint: s.finePrint || {},
-        requiredDocuments: s.requiredDocuments || [],
-        officialPortalUrl: s.officialPortalUrl,
-        isVerified: s.isVerified !== false,
-        raw: s
-      }));
+      return dbSchemes.map((s) => {
+        const hi = lang === "hi" ? s.translations?.hi : null;
+        return {
+          _id: s._id,
+          id: s.slug || s._id,
+          t: hi?.name || s.name,
+          c: s.categoryName || "General",
+          cLabel: hi?.categoryName || s.categoryName,
+          d: hi?.shortDescription || s.shortDescription,
+          detailedExplanation: hi?.detailedExplanation || s.detailedExplanation,
+          tone: categoryToneMap[s.categoryName] || "green",
+          info:
+            hi?.benefits && hi.benefits.length > 0
+              ? hi.benefits
+              : s.benefits && s.benefits.length > 0
+                ? s.benefits
+                : hi?.eligibilityCriteria?.rules || s.eligibilityCriteria?.rules || [],
+          eligibilityCriteria: {
+            ...(s.eligibilityCriteria || {}),
+            ...(hi?.eligibilityCriteria || {})
+          },
+          applicationProcedure: {
+            ...(s.applicationProcedure || {}),
+            ...(hi?.applicationProcedure || {})
+          },
+          finePrint: {
+            ...(s.finePrint || {}),
+            ...(hi?.finePrint || {})
+          },
+          requiredDocuments:
+            hi?.documents && hi.documents.length > 0
+              ? hi.documents.map((doc) => doc.name)
+              : s.requiredDocuments || [],
+          officialPortalUrl: s.officialPortalUrl,
+          translations: s.translations || {},
+          isVerified: s.isVerified !== false,
+          raw: s
+        };
+      });
     }
 
     // Curated local fallback
@@ -228,7 +252,7 @@ function App() {
       const matchQuery = searchTerms.includes(query.toLowerCase());
       return matchCat && matchQuery;
     });
-  }, [dbSchemes, currentSchemes, cat, query]);
+  }, [dbSchemes, currentSchemes, cat, query, lang]);
 
   // Select a scheme and load Fine-Print + Document Checklist from backend
   async function handleSelectScheme(scheme) {
@@ -483,35 +507,133 @@ function App() {
     return [rMap.emergency_fund, rMap.fd, rMap.govt_schemes];
   }
 
-  // Determine Fine-Print disclosures for the active scheme
-  const finePrint = selectedDetails?.finePrint || selected?.finePrint || {};
-  const lockIn = finePrint.lockInPeriod || "No lock-in period";
-  const exitPenalties = finePrint.exitPenalties || "No exit penalties";
-  const hiddenCharges = finePrint.hiddenCharges || "₹0 hidden charges - 100% free government welfare scheme";
-  const withdrawal = finePrint.withdrawalConditions || "Direct Benefit Transfer (DBT) directly into bank account";
-  const expectedReturns = finePrint.expectedReturns || "Information not verified";
+  // Compute localized scheme data for the active modal (responds instantly when user toggles EN <-> HI)
+  const activeModalScheme = React.useMemo(() => {
+    if (!selected) return null;
+    const base = selectedDetails || selected.raw || selected;
+    const isBackendRecord = !!(base.name || base.translations);
+
+    if (!isBackendRecord) {
+      // If using local curated fallback scheme, find matching language version by id
+      const langCard = (schemesData[lang] || schemesData.en).find((x) => x.id === selected.id) || selected;
+      return {
+        ...langCard,
+        eligibilityCriteria: langCard.eligibilityCriteria || {},
+        applicationProcedure: langCard.applicationProcedure || {},
+        finePrint: langCard.finePrint || {}
+      };
+    }
+
+    const hi = lang === "hi" ? base.translations?.hi : null;
+    return {
+      _id: base._id || selected._id,
+      id: base.slug || selected.id,
+      t: hi?.name || base.name || selected.t,
+      c: base.categoryName || selected.c,
+      cLabel: hi?.categoryName || base.categoryName || selected.cLabel,
+      d: hi?.shortDescription || base.shortDescription || selected.d,
+      detailedExplanation: hi?.detailedExplanation || base.detailedExplanation || "",
+      tone: categoryToneMap[base.categoryName] || selected.tone || "green",
+      info:
+        hi?.benefits && hi.benefits.length > 0
+          ? hi.benefits
+          : base.benefits && base.benefits.length > 0
+            ? base.benefits
+            : selected.info || [],
+      eligibilityCriteria: {
+        ...(base.eligibilityCriteria || {}),
+        ...(hi?.eligibilityCriteria || {})
+      },
+      applicationProcedure: {
+        ...(base.applicationProcedure || {}),
+        ...(hi?.applicationProcedure || {})
+      },
+      finePrint: {
+        ...(base.finePrint || {}),
+        ...(hi?.finePrint || {})
+      },
+      requiredDocuments:
+        hi?.documents && hi.documents.length > 0
+          ? hi.documents.map((doc) => doc.name)
+          : base.requiredDocuments || selected.requiredDocuments || [],
+      officialPortalUrl: base.officialPortalUrl || selected.officialPortalUrl,
+      isVerified: base.isVerified !== false
+    };
+  }, [selected, selectedDetails, lang]);
+
+  // Determine Fine-Print, Eligibility, and Application disclosures for the active scheme
+  const finePrint = activeModalScheme?.finePrint || {};
+  const eligibility = activeModalScheme?.eligibilityCriteria || {};
+  const appProc = activeModalScheme?.applicationProcedure || {};
+
+  const lockIn = finePrint.lockInPeriod || (lang === "hi" ? "कोई लॉक-इन अवधि नहीं" : "No lock-in period");
+  const exitPenalties = finePrint.exitPenalties || (lang === "hi" ? "कोई निकासी जुर्माना नहीं" : "No exit penalties");
+  const hiddenCharges =
+    finePrint.hiddenCharges ||
+    (lang === "hi" ? "₹0 छुपा हुआ शुल्क — 100% निःशुल्क सरकारी योजना" : "₹0 hidden charges - 100% free government welfare scheme");
+  const withdrawal =
+    finePrint.withdrawalConditions ||
+    (lang === "hi" ? "DBT द्वारा सीधे लाभार्थी के बैंक खाते में जमा" : "Direct Benefit Transfer (DBT) directly into bank account");
+  const expectedReturns =
+    finePrint.expectedReturns || (lang === "hi" ? "जानकारी सत्यापित नहीं" : "Information not verified");
   const warnings =
     finePrint.importantWarnings && finePrint.importantWarnings.length > 0
       ? finePrint.importantWarnings[0]
-      : "Never pay money to unauthorized agents or middlemen. Application is free at official CSCs / government portals.";
+      : lang === "hi"
+        ? "किसी भी अनधिकृत एजेंट या बिचौलिये को पैसे न दें। आवेदन सरकारी पोर्टल / CSC पर निःशुल्क है।"
+        : "Never pay money to unauthorized agents or middlemen. Application is free at official CSCs / government portals.";
 
-  // Combine checklist documents
-  const activeChecklistDocs =
-    checklist.length > 0
-      ? checklist
-      : (selected?.requiredDocuments || [
-          "Aadhaar Card",
-          "Bank Passbook (Aadhaar linked)",
-          "Passport Size Photograph",
-          "Income / Eligibility Certificate"
-        ]).map((name, i) => ({
-          docId: `doc_${i}`,
-          name,
-          purpose: "Identity and direct benefit transfer verification",
-          preparationInstructions: "Carry original and 2 self-attested photocopies",
-          isMandatory: true,
-          whereToObtain: "Nearest Panchayat / Tehsil / Bank / CSC Seva Kendra"
-        }));
+  const ageDisplay = React.useMemo(() => {
+    if (eligibility.ageRange) return eligibility.ageRange;
+    const min = eligibility.minAge;
+    const max = eligibility.maxAge;
+    if (min !== null && min !== undefined && max !== null && max !== undefined) {
+      return lang === "hi" ? `${min} से ${max} वर्ष` : `${min} to ${max} years`;
+    }
+    if (min !== null && min !== undefined) {
+      return lang === "hi" ? `न्यूनतम ${min} वर्ष` : `Minimum ${min} years`;
+    }
+    if (max !== null && max !== undefined) {
+      return lang === "hi" ? `अधिकतम ${max} वर्ष` : `Up to ${max} years`;
+    }
+    return lang === "hi" ? "सभी आयु वर्ग पात्र" : "All age groups eligible";
+  }, [eligibility, lang]);
+
+  // Combine checklist documents with Hindi translation support
+  const activeChecklistDocs = React.useMemo(() => {
+    if (checklist.length > 0) {
+      return checklist.map((doc) => {
+        if (lang === "hi" && doc.hi) {
+          return {
+            ...doc,
+            name: doc.hi.name || doc.name,
+            purpose: doc.hi.purpose || doc.purpose,
+            preparationInstructions: doc.hi.preparationInstructions || doc.preparationInstructions,
+            whereToObtain: doc.hi.whereToObtain || doc.whereToObtain
+          };
+        }
+        return doc;
+      });
+    }
+
+    const fallbackList =
+      activeModalScheme?.requiredDocuments && activeModalScheme.requiredDocuments.length > 0
+        ? activeModalScheme.requiredDocuments
+        : lang === "hi"
+          ? ["आधार कार्ड", "बैंक पासबुक (आधार से जुड़ा)", "पासपोर्ट साइज़ फोटो", "आय / पात्रता प्रमाण पत्र"]
+          : ["Aadhaar Card", "Bank Passbook (Aadhaar linked)", "Passport Size Photograph", "Income / Eligibility Certificate"];
+
+    return fallbackList.map((name, i) => ({
+      docId: `doc_${i}`,
+      name,
+      purpose: lang === "hi" ? "पहचान और बैंक खाता सत्यापन" : "Identity and direct benefit transfer verification",
+      preparationInstructions:
+        lang === "hi" ? "मूल दस्तावेज़ और 2 स्व-सत्यापित फोटोकॉपी साथ रखें" : "Carry original and 2 self-attested photocopies",
+      isMandatory: true,
+      whereToObtain:
+        lang === "hi" ? "नजदीकी पंचायत / तहसील / बैंक / CSC सेवा केंद्र" : "Nearest Panchayat / Tehsil / Bank / CSC Seva Kendra"
+    }));
+  }, [checklist, activeModalScheme, lang]);
 
   return (
     <div>
@@ -723,7 +845,7 @@ function App() {
                       <span className="tag">{s.cLabel || s.c}</span>
                       {s.isVerified && (
                         <span style={{ fontSize: "10px", color: "var(--green)", fontWeight: 700 }}>
-                          ✓ Verified
+                          {t.modal.verifiedBadge}
                         </span>
                       )}
                     </div>
@@ -787,7 +909,17 @@ function App() {
                 <div>
                   <b>{t.healthSection.govtTitle}</b>
                   <p>{t.healthSection.govtDesc}</p>
-                  <button onClick={() => handleSelectScheme(currentSchemes[2])}>
+                  <button
+                    onClick={() =>
+                      handleSelectScheme(
+                        displaySchemes.find(
+                          (s) =>
+                            (s.id || "").includes("ayushman") ||
+                            (s.t || "").toLowerCase().includes("ayushman")
+                        ) || currentSchemes[2]
+                      )
+                    }
+                  >
                     {t.healthSection.govtBtn}
                   </button>
                 </div>
@@ -943,42 +1075,117 @@ function App() {
       {/* ========================================================================= */}
       {/* Scheme Detail Modal (Fine-Print Transparency & Document Checklist) */}
       {/* ========================================================================= */}
-      {selected && (
+      {selected && activeModalScheme && (
         <div className="modalback" onClick={() => setSelected(null)}>
           <div className="modal modal-wide" onClick={(e) => e.stopPropagation()}>
             <button className="close" onClick={() => setSelected(null)} aria-label="Close">
               <X />
             </button>
 
-            <div className={"scheme " + selected.tone}>
+            <div className={"scheme " + activeModalScheme.tone}>
               {(() => {
-                const IconComponent = iconMap[selected.id] || iconMap[selected.c] || Wheat;
+                const IconComponent = iconMap[activeModalScheme.id] || iconMap[activeModalScheme.c] || Wheat;
                 return <IconComponent />;
               })()}
             </div>
 
-            <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "6px" }}>
-              <span className="tag">{selected.cLabel || selected.c}</span>
-              {selected.isVerified && (
+            <div style={{ display: "flex", gap: "8px", alignItems: "center", marginBottom: "6px", flexWrap: "wrap" }}>
+              <span className="tag">{activeModalScheme.cLabel || activeModalScheme.c}</span>
+              {activeModalScheme.isVerified && (
                 <span className="user-badge" style={{ background: "#e5f1e4", color: "var(--green)" }}>
-                  ✓ Official Government Scheme
+                  {t.modal.officialBadge}
                 </span>
               )}
             </div>
 
-            <h2>{selected.t}</h2>
-            <p>{selected.d}</p>
+            <h2>{activeModalScheme.t}</h2>
+            <p>{activeModalScheme.d}</p>
+
+            {activeModalScheme.detailedExplanation && (
+              <div style={{ marginTop: "12px", fontSize: "13px", color: "var(--muted)", lineHeight: 1.6 }}>
+                <b style={{ color: "var(--ink)", display: "block", marginBottom: "4px" }}>
+                  {t.modal.detailedOverview}:
+                </b>
+                {activeModalScheme.detailedExplanation}
+              </div>
+            )}
 
             {/* Core Benefits */}
             <h4 style={{ marginTop: "20px", marginBottom: "10px" }}>{t.modal.whatToUnderstand}</h4>
             <ul>
-              {selected.info.map((infoPoint, idx) => (
+              {(activeModalScheme.info || []).map((infoPoint, idx) => (
                 <li key={idx}>
                   <CheckCircle2 />
                   {infoPoint}
                 </li>
               ))}
             </ul>
+
+            {/* Eligibility Criteria & Target Sector / Income Limit */}
+            <div className="eligibility-box">
+              <div className="eligibility-title">
+                <Users size={16} />
+                <span>{t.modal.eligibilityTitle}</span>
+              </div>
+
+              <div className="eligibility-grid">
+                <div className="eligibility-item" style={{ gridColumn: "span 2" }}>
+                  <div className="fineprint-label">{t.modal.whoCanApply}</div>
+                  <div className="fineprint-val">
+                    {eligibility.eligiblePersons || activeModalScheme.d}
+                  </div>
+                </div>
+
+                <div className="eligibility-item">
+                  <div className="fineprint-label">{t.modal.workSector}</div>
+                  <div className="fineprint-val">
+                    {eligibility.workSector ||
+                      (eligibility.targetOccupations && eligibility.targetOccupations.length > 0
+                        ? eligibility.targetOccupations.join(", ")
+                        : lang === "hi"
+                          ? "सभी वर्ग / क्षेत्र पात्र"
+                          : "Open to all sectors")}
+                  </div>
+                </div>
+
+                <div className="eligibility-item">
+                  <div className="fineprint-label">{t.modal.incomeLimit}</div>
+                  <div className="fineprint-val">
+                    {eligibility.incomeLimit ||
+                      (lang === "hi" ? "कोई विशेष आय सीमा नहीं" : "No specific income limit")}
+                  </div>
+                </div>
+
+                <div className="eligibility-item">
+                  <div className="fineprint-label">{t.modal.ageCriteria}</div>
+                  <div className="fineprint-val">{ageDisplay}</div>
+                </div>
+
+                <div className="eligibility-item">
+                  <div className="fineprint-label">{t.modal.genderResidence}</div>
+                  <div className="fineprint-val">
+                    {[eligibility.gender, eligibility.residence].filter(Boolean).join(" · ") ||
+                      (lang === "hi" ? "सभी भारतीय नागरिक" : "All Indian Citizens")}
+                  </div>
+                </div>
+              </div>
+
+              {eligibility.rules && eligibility.rules.length > 0 && (
+                <div className="eligibility-rules">
+                  <div className="fineprint-label" style={{ marginBottom: "6px" }}>
+                    {t.modal.eligibilityRules}
+                  </div>
+                  <ul>
+                    {eligibility.rules.map((rule, idx) => (
+                      <li key={idx}>
+                        <CheckCircle2 />
+                        {rule}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
 
             {/* Fine-Print Transparency Module */}
             <div className="fineprint-box">
@@ -1023,6 +1230,41 @@ function App() {
               </div>
             </div>
 
+            {/* Application Procedure Summary */}
+            {(appProc.whereToApply || (appProc.steps && appProc.steps.length > 0)) && (
+              <div className="apply-box">
+                <div className="fineprint-title" style={{ marginBottom: "8px" }}>
+                  <Landmark size={15} />
+                  <span>{t.modal.howToApplyTitle}</span>
+                </div>
+                {appProc.whereToApply && (
+                  <p style={{ margin: "0 0 6px 0", fontSize: "12px" }}>
+                    <b style={{ color: "var(--ink)" }}>{t.modal.whereToApply}:</b> {appProc.whereToApply}
+                  </p>
+                )}
+                {appProc.officialHelpline && (
+                  <p style={{ margin: "0 0 6px 0", fontSize: "12px" }}>
+                    <b style={{ color: "var(--ink)" }}>{t.modal.helpline}:</b> {appProc.officialHelpline}
+                  </p>
+                )}
+                {appProc.processingFees && (
+                  <p style={{ margin: "0 0 8px 0", fontSize: "12px" }}>
+                    <b style={{ color: "var(--ink)" }}>{t.modal.processingFee}:</b> {appProc.processingFees}
+                  </p>
+                )}
+                {appProc.steps && appProc.steps.length > 0 && (
+                  <ul style={{ marginTop: "8px" }}>
+                    {appProc.steps.map((st, idx) => (
+                      <li key={idx}>
+                        <CheckCircle2 />
+                        {st}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
             {/* Document Checklist Module */}
             <div className="checklist-section">
               <h4 style={{ margin: "16px 0 6px 0" }}>{t.modal.docsTitle}</h4>
@@ -1061,7 +1303,7 @@ function App() {
                         )}
                       </div>
                       <span className={`doc-badge ${doc.isMandatory !== false ? "badge-mandatory" : "badge-optional"}`}>
-                        {doc.isMandatory !== false ? "Mandatory" : "Optional"}
+                        {doc.isMandatory !== false ? t.modal.mandatoryBadge : t.modal.optionalBadge}
                       </span>
                     </div>
                   );
@@ -1070,9 +1312,9 @@ function App() {
             </div>
 
             {/* Official Portal Link */}
-            {selected.officialPortalUrl && (
+            {activeModalScheme.officialPortalUrl && (
               <a
-                href={selected.officialPortalUrl}
+                href={activeModalScheme.officialPortalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="portal-btn"
@@ -1087,7 +1329,9 @@ function App() {
               className="primary"
               style={{ width: "100%", marginTop: "12px" }}
               onClick={() =>
-                speak(`${selected.t}. ${selected.d}. ${lockIn}. ${hiddenCharges}. ${warnings}`)
+                speak(
+                  `${activeModalScheme.t}. ${activeModalScheme.d}. ${eligibility.eligiblePersons || ""}. ${eligibility.incomeLimit || ""}. ${lockIn}. ${hiddenCharges}. ${warnings}`
+                )
               }
             >
               <Volume2 /> {t.modal.listenBtn}

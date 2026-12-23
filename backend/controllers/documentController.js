@@ -3,6 +3,7 @@ const Scheme = require('../models/Scheme');
 const ApiResponse = require('../utils/apiResponse');
 const memoryStore = require('../utils/memoryStore');
 const { isOfflineMode } = require('../config/db');
+const { schemeTranslationsHi } = require('../seeders/schemeTranslationsHi');
 
 /**
  * @desc    Get document checklist and preparation instructions for a scheme
@@ -54,9 +55,9 @@ const getChecklistBySchemeId = async (req, res, next) => {
     // Standard MongoDB path
     let scheme;
     if (schemeId.match(/^[0-9a-fA-F]{24}$/)) {
-      scheme = await Scheme.findById(schemeId).select('name requiredDocuments');
+      scheme = await Scheme.findById(schemeId).select('name slug requiredDocuments');
     } else {
-      scheme = await Scheme.findOne({ slug: schemeId.toLowerCase() }).select('name requiredDocuments');
+      scheme = await Scheme.findOne({ slug: schemeId.toLowerCase() }).select('name slug requiredDocuments');
     }
 
     if (!scheme) {
@@ -64,6 +65,7 @@ const getChecklistBySchemeId = async (req, res, next) => {
     }
 
     let checklist = await DocumentChecklist.findOne({ schemeId: scheme._id }).lean();
+    const hiDocs = schemeTranslationsHi[scheme.slug]?.documents || [];
 
     if (!checklist) {
       const defaultDocs = (scheme.requiredDocuments || ['Aadhaar Card', 'Bank Passbook']).map((docName, index) => ({
@@ -74,7 +76,8 @@ const getChecklistBySchemeId = async (req, res, next) => {
         isMandatory: true,
         acceptedAlternatives: [],
         whereToObtain: 'Competent local authority / Bank / CSC Centre',
-        digitalFormatAccepted: true
+        digitalFormatAccepted: true,
+        hi: hiDocs[index] || null
       }));
 
       checklist = {
@@ -88,6 +91,11 @@ const getChecklistBySchemeId = async (req, res, next) => {
         ],
         lastUpdated: new Date()
       };
+    } else if (Array.isArray(checklist.documents)) {
+      checklist.documents = checklist.documents.map((doc, idx) => ({
+        ...doc,
+        hi: doc.hi || hiDocs[idx] || null
+      }));
     }
 
     return ApiResponse.success(res, 200, 'Document checklist retrieved successfully', checklist);
