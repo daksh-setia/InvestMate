@@ -11,7 +11,8 @@ export const translations = {
       speechWelcome: "Sahayak. Your simple guide to government schemes, savings, investments and health protection.",
       voiceUnavailable: "Voice support is unavailable.",
       langSwitchLabel: "हिन्दी",
-      currentLangTag: "EN"
+      currentLangTag: "EN",
+      backToTop: "Top"
     },
     hero: {
       eyebrow: "SIMPLE INFORMATION. BETTER DECISIONS.",
@@ -53,6 +54,9 @@ export const translations = {
       emptyDesc: "Try searching a different keyword, clearing filters, or asking InvestMate Sahayak for help.",
       clearFiltersBtn: "Clear Search & Filters",
       askSahayakBtn: "Ask Sahayak",
+      showAllPrefix: "Show All",
+      schemesSuffix: "Schemes",
+      showFewerBtn: "Show Fewer Schemes",
       categories: {
         All: "All",
         Farmer: "Farmer",
@@ -125,9 +129,10 @@ export const translations = {
       hint: "Choose the answer closest to your situation.",
       resultEyebrow: "YOUR STARTING GUIDE",
       resultTitle: "Here are useful areas to explore.",
-      resultDesc: "This is an educational starting point, not a determination of eligibility or financial advice. Verify details before applying or investing.",
+      resultDesc: "This is an educational starting point, not a determination of eligibility or financial advice. Click any card below to inspect full details:",
       exploreBtn: "Explore the guide",
-      answerAgain: "Answer again"
+      answerAgain: "Answer again",
+      clickToOpen: "Open guide →"
     },
     modal: {
       whatToUnderstand: "What to understand",
@@ -157,6 +162,7 @@ export const translations = {
       warnings: "Anti-Middleman Warnings",
       officialPortal: "Visit Official Portal (.gov.in)",
       docsTitle: "Required Documents Checklist",
+      printChecklist: "Print / Save PDF",
       docsHint: "Check off items as you gather them. Stored securely on your device only.",
       docWhere: "Where to get",
       docInstructions: "Instructions",
@@ -251,7 +257,8 @@ export const translations = {
       speechWelcome: "सहायक। सरकारी योजनाओं, बचत, निवेश और स्वास्थ्य सुरक्षा के लिए आपकी सरल मार्गदर्शिका।",
       voiceUnavailable: "इस ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।",
       langSwitchLabel: "English",
-      currentLangTag: "हिन्दी"
+      currentLangTag: "हिन्दी",
+      backToTop: "ऊपर"
     },
     hero: {
       eyebrow: "सरल जानकारी। बेहतर निर्णय।",
@@ -293,6 +300,9 @@ export const translations = {
       emptyDesc: "कृपया दूसरा शब्द खोजें, फ़िल्टर हटाएं, या InvestMate सहायक से पूछें।",
       clearFiltersBtn: "खोज व फ़िल्टर हटाएं",
       askSahayakBtn: "सहायक से पूछें",
+      showAllPrefix: "सभी",
+      schemesSuffix: "योजनाएं देखें",
+      showFewerBtn: "कम योजनाएं दिखाएं",
       categories: {
         All: "सभी",
         Farmer: "किसान",
@@ -365,9 +375,10 @@ export const translations = {
       hint: "अपनी स्थिति के सबसे करीब का विकल्प चुनें।",
       resultEyebrow: "आपकी शुरुआती मार्गदर्शिका",
       resultTitle: "यहाँ आपके लिए उपयोगी विकल्प हैं।",
-      resultDesc: "यह एक शैक्षिक शुरुआत है, पात्रता या वित्तीय सलाह का अंतिम निर्णय नहीं। आवेदन या निवेश से पहले विवरण की पुष्टि करें।",
+      resultDesc: "यह एक शैक्षिक शुरुआत है, पात्रता या वित्तीय सलाह का अंतिम निर्णय नहीं। पूरा विवरण देखने के लिए नीचे किसी भी कार्ड पर क्लिक करें:",
       exploreBtn: "मार्गदर्शिका देखें",
-      answerAgain: "फिर से उत्तर दें"
+      answerAgain: "फिर से उत्तर दें",
+      clickToOpen: "विवरण देखें →"
     },
     modal: {
       whatToUnderstand: "ज़रूरी बातें",
@@ -397,6 +408,7 @@ export const translations = {
       warnings: "बिचौलियों से सावधान रहें",
       officialPortal: "आधिकारिक सरकारी पोर्टल खोलें (.gov.in)",
       docsTitle: "आवश्यक दस्तावेज़ चेकलिस्ट",
+      printChecklist: "प्रिंट / PDF सेव करें",
       docsHint: "दस्तावेज़ तैयार होने पर टिक करें। यह जानकारी केवल आपके फ़ोन पर सुरक्षित रहती है।",
       docWhere: "कहाँ से प्राप्त करें",
       docInstructions: "तैयारी निर्देश",

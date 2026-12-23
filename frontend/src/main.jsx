@@ -33,7 +33,9 @@ import {
   Lock,
   RefreshCw,
   Pencil,
-  MessageCircle
+  MessageCircle,
+  ArrowUp,
+  Printer
 } from "lucide-react";
 import "./styles.css";
 import ChatBox from "./components/ChatBox.jsx";
@@ -103,6 +105,9 @@ function App() {
   const [activeCalcTab, setActiveCalcTab] = useState("sip");
   const [chatOpen, setChatOpen] = useState(false);
   const [healthModalOpen, setHealthModalOpen] = useState(false);
+  const [showAllSchemes, setShowAllSchemes] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [finderMatchedSchemes, setFinderMatchedSchemes] = useState([]);
 
   // Hanging Bookmark Hero Card Drag & Swing Physics
   const [bookmarkPressed, setBookmarkPressed] = useState(false);
@@ -205,6 +210,14 @@ function App() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected, authModalOpen, adminModalOpen, menu]);
+
+  // Show Back-to-Top floating button on scroll (Desktop & Mobile)
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Load and refresh schemes from MongoDB backend
   const fetchBackendSchemes = useCallback(async () => {
@@ -598,6 +611,7 @@ function App() {
     setScreen("finder");
     setStep(0);
     setAnswers({});
+    setFinderMatchedSchemes([]);
     window.scrollTo(0, 0);
   }
 
@@ -608,25 +622,88 @@ function App() {
       setStep(step + 1);
     } else {
       setScreen("result");
+      // Query backend schemes/search API to enrich questionnaire recommendations
+      const searchParams = {};
+      if (nextAnswers.profile === "farmer") searchParams.occupation = "Farmer";
+      else if (nextAnswers.profile === "worker") searchParams.occupation = "Worker";
+      if (nextAnswers.need === "health") searchParams.category = "Health";
+      else if (nextAnswers.need === "edu_emp") searchParams.q = "education";
+      api.schemes
+        .search({ ...searchParams, limit: 4 })
+        .then((res) => {
+          if (res?.success && Array.isArray(res.data)) {
+            setFinderMatchedSchemes(res.data);
+          }
+        })
+        .catch(() => {});
     }
   }
 
-  function getRecommendations() {
+  function findSchemeByKey(slugPart) {
+    return (
+      displaySchemes.find((s) => `${s.id} ${s.t}`.toLowerCase().includes(slugPart)) ||
+      finderMatchedSchemes.find((s) => `${s.slug} ${s.name}`.toLowerCase().includes(slugPart))
+    );
+  }
+
+  function getRecommendationCards() {
     const a = answers;
     const rMap = recommendationMap[lang];
+    const investNames = currentInvest.map(([n]) => n); // [Savings Account, FD, PPF, SIP, Index Funds, Stocks]
+    const cards = [];
+
+    const makeSchemeCard = (label, slugPart) => ({
+      label,
+      onClick: () => {
+        const match = findSchemeByKey(slugPart);
+        if (match) {
+          handleSelectScheme(match.raw ? match : { ...match, t: match.name, d: match.shortDescription, c: match.categoryName, info: match.benefits || [] });
+        } else {
+          setScreen("home");
+          setTimeout(() => document.getElementById("schemes")?.scrollIntoView({ behavior: "smooth" }), 80);
+        }
+      }
+    });
+
+    const makeInvestCard = (label, investIdx) => ({
+      label,
+      onClick: () => setSelectedInvest(investNames[investIdx])
+    });
+
     if (a.need === "health") {
-      return [rMap.ayushman, rMap.health_insurance, rMap.emergency_fund];
+      cards.push(makeSchemeCard(rMap.ayushman, "ayushman"));
+      cards.push({
+        label: rMap.health_insurance,
+        onClick: () => setHealthModalOpen(true)
+      });
+      cards.push(makeInvestCard(rMap.emergency_fund, 0));
+    } else if (a.need === "scheme" && a.profile === "farmer") {
+      cards.push(makeSchemeCard(rMap.pm_kisan, "kisan"));
+      cards.push(makeSchemeCard(rMap.farmer_schemes, "shram"));
+      cards.push(makeInvestCard(rMap.savings_account, 0));
+    } else if (a.need === "edu_emp") {
+      cards.push(makeSchemeCard(rMap.education_support, "sukanya"));
+      cards.push(makeSchemeCard(rMap.employment_support, "mgnrega"));
+      cards.push(makeInvestCard(rMap.savings_account, 0));
+    } else if (a.money === "invest_long") {
+      cards.push(makeInvestCard(rMap.ppf, 2));
+      cards.push(makeInvestCard(rMap.index_funds, 4));
+      cards.push(makeInvestCard(rMap.sip, 3));
+    } else {
+      cards.push(makeInvestCard(rMap.emergency_fund, 0));
+      cards.push(makeInvestCard(rMap.fd, 1));
+      cards.push(makeSchemeCard(rMap.govt_schemes, "kisan"));
     }
-    if (a.need === "scheme" && a.profile === "farmer") {
-      return [rMap.pm_kisan, rMap.farmer_schemes, rMap.savings_account];
-    }
-    if (a.need === "edu_emp") {
-      return [rMap.education_support, rMap.employment_support, rMap.savings_account];
-    }
-    if (a.money === "invest_long") {
-      return [rMap.ppf, rMap.index_funds, rMap.sip];
-    }
-    return [rMap.emergency_fund, rMap.fd, rMap.govt_schemes];
+
+    // Add live backend search matches if not already represented
+    finderMatchedSchemes.slice(0, 1).forEach((s) => {
+      const locName = lang === "hi" && s.translations?.hi?.name ? s.translations.hi.name : s.name;
+      if (!cards.some((c) => c.label.toLowerCase().includes(s.name.split(" ")[0].toLowerCase()))) {
+        cards.push(makeSchemeCard(locName, s.slug));
+      }
+    });
+
+    return cards;
   }
 
   // Compute localized scheme data for the active modal (responds instantly when user toggles EN <-> HI)
@@ -1025,7 +1102,10 @@ function App() {
             </div>
 
             <div className="grid">
-              {displaySchemes.map((s) => {
+              {(cat === "All" && !query.trim() && !showAllSchemes
+                ? displaySchemes.slice(0, 6)
+                : displaySchemes
+              ).map((s) => {
                 const IconComponent = iconMap[s.id] || iconMap[s.c] || Wheat;
                 return (
                   <article className="card" key={s._id || s.id}>
@@ -1082,6 +1162,20 @@ function App() {
                 );
               })}
             </div>
+
+            {cat === "All" && !query.trim() && displaySchemes.length > 6 && (
+              <div className="schemes-toggle-row">
+                <button
+                  type="button"
+                  className="secondary"
+                  onClick={() => setShowAllSchemes((prev) => !prev)}
+                >
+                  {showAllSchemes
+                    ? t.schemesSection.showFewerBtn
+                    : `${t.schemesSection.showAllPrefix} ${displaySchemes.length} ${t.schemesSection.schemesSuffix}`}
+                </button>
+              </div>
+            )}
 
             {!loadingSchemes && displaySchemes.length === 0 && (
               <div className="empty-state-card">
@@ -1319,11 +1413,17 @@ function App() {
             <h1>{t.finder.resultTitle}</h1>
             <p>{t.finder.resultDesc}</p>
             <div className="resultgrid">
-              {getRecommendations().map((recItem, idx) => (
-                <div key={idx}>
+              {getRecommendationCards().map((recItem, idx) => (
+                <button
+                  type="button"
+                  className="result-card-btn"
+                  onClick={recItem.onClick}
+                  key={idx}
+                >
                   <CheckCircle2 />
-                  {recItem}
-                </div>
+                  <span>{recItem.label}</span>
+                  <small>{t.finder.clickToOpen}</small>
+                </button>
               ))}
             </div>
             <button className="primary" onClick={() => setScreen("home")}>
@@ -1553,8 +1653,18 @@ function App() {
 
             {/* Document Checklist Module */}
             <div className="checklist-section">
-              <h4 style={{ margin: "16px 0 6px 0" }}>{t.modal.docsTitle}</h4>
-              <p style={{ fontSize: "12px", color: "var(--muted)", margin: "0 0 12px 0" }}>
+              <div className="checklist-header-row">
+                <h4 style={{ margin: 0 }}>{t.modal.docsTitle}</h4>
+                <button
+                  type="button"
+                  className="print-btn no-print"
+                  onClick={() => window.print()}
+                >
+                  <Printer size={14} />
+                  <span>{t.modal.printChecklist}</span>
+                </button>
+              </div>
+              <p style={{ fontSize: "12px", color: "var(--muted)", margin: "6px 0 12px 0" }}>
                 {t.modal.docsHint}
               </p>
 
@@ -2013,8 +2123,22 @@ function App() {
         onToggle={setChatOpen}
       />
 
+      {/* Back to Top Button (Desktop & Mobile) */}
+      {showBackToTop && (
+        <button
+          type="button"
+          className="back-to-top no-print"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          title={t.nav.backToTop}
+          aria-label={t.nav.backToTop}
+        >
+          <ArrowUp size={17} />
+          <span>{t.nav.backToTop}</span>
+        </button>
+      )}
+
       {/* Toast Notification */}
-      {toast && <div className="toast">{toast}</div>}
+      {toast && <div className="toast no-print">{toast}</div>}
     </div>
   );
 }
